@@ -2918,9 +2918,24 @@ function renderAlt() {
       <p class="legend"><span><i style="background:var(--pos);border-color:var(--pos)"></i>più punti nella ${esc(gl)}</span><span><i class="neg-l"></i>meno punti</span><span><i style="background:var(--c-zero);border-color:var(--c-zero)"></i>dentro il rumore</span><span><i style="background:var(--noise);border-color:transparent"></i>±${num(ALT_NOISE)} punti: differenza di rumore</span></p>`, cmpTable)}
       <p class="note">${esc(A.nota)}</p>
       ${age > 2 ? `<p class="note" style="color:var(--warn-text)">Calcolate il ${esc(A.calcolato.split("-").reverse().join("/"))}: potrebbero non essere più aggiornate.</p>` : ""}</div>
+    ${provaPiani()}
     ${pair}
     <div class="alt-list">${cards}</div>`;
   if (pair) drawPair();
+}
+
+// I consigli alla prova: per ogni giornata finita, quanto prometteva la consigliata su "Non toccare nulla" (prima) e
+// quanto ha reso davvero (dopo, punti ufficiali e malus). Serve a pesare i cambi consigliati prima di farli.
+function provaPiani() {
+  const S = D.storico_piani;
+  if (!S || !S.giornate || !S.giornate.length) return "";
+  const c = v => v > 0 ? "up" : v < 0 ? "down" : "";
+  const rows = S.giornate.slice().reverse().map(r => `<tr><td>${esc(r.giornata)}</td><td>${r.cambi}</td><td class="${c(r.promesso)}">${sign(r.promesso)}</td><td class="${c(r.reale)}">${sign(r.reale)}</td></tr>`).join("");
+  const peggio = S.reale < S.promesso;
+  return `<div class="card">${head("I consigli alla prova", `${S.n} giornate finite`)}
+      <p class="alt-why"><b>La consigliata prometteva ${sign(S.promesso)} punti su “Non toccare nulla”; con i punti veri ha fatto ${sign(S.reale)}.</b> È andata meglio di “Non toccare” in ${S.meglio} ${S.meglio === 1 ? "giornata" : "giornate"} su ${S.n}.${peggio ? " Un cambio consigliato vale la pena solo se il vantaggio atteso è ben sopra il malus di 5 punti: i giocatori che il piano compra tendono a rendere meno del previsto, quelli che vende di più." : ""}</p>
+      <div class="scroll"><table class="lastday"><caption class="sr">Consigliata contro Non toccare nulla, per giornata</caption><thead><tr><th scope="col">Giornata</th><th scope="col">Cambi</th><th scope="col">Promesso</th><th scope="col">Reale</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="note">${esc(S.nota)}</p></div>`;
 }
 
 // Confronto a due colonne: per ogni slot (quintetto, sesto uomo, panchina, coach) chi c'è nell'opzione A e chi nella B.
