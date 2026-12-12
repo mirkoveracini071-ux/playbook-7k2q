@@ -1651,6 +1651,8 @@ h1,h2,h3,.vh h2,.alt-h b,.occ-h b,.mkt-fh b,.tour h2,.shv-h b{text-wrap:balance}
 .ex-l li.mine{border-left-color:var(--accent)}
 .ex-l li b{font-weight:700}
 .ex-l li .muted{font-size:var(--fs-s);line-height:1.4}
+.ex-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--sp-2)}
+.ex-l{gap:var(--sp-1h)}
 .ex-l .pill{justify-self:start}
 .ex-g details b{color:var(--fg)}
 .rtr{font-variant-numeric:tabular-nums;color:var(--warn-text);font-weight:600}
@@ -2770,24 +2772,38 @@ const restTxt = pts => `Riposo: prende la media (~${num(pts, 0)} punti), niente 
 
 // Partite NBA vere che per Dunkest non contano nella giornata in corso e nella prossima (non valide per una squadra,
 // spostate in un'altra giornata o assenti dal calendario Dunkest), con chi della rosa riguardano
+// Note del modello in parole semplici: via le tarature interne (fattori "dal registro"), il resto riscritto
+function plainNote(t) {
+  return String(t)
+    .replace(/,?\s*(presenza da )?riserva: x[\d.,]+ dal registro/g, "")
+    .replace(/,?\s*nessuna notizia di infortunio: presenza (\d+)% → (\d+)%/g, " · nessun infortunio: probabilità di giocare dal $1% al $2%")
+    .replace(/\+(\d+)% punti al minuto senza /g, "rende il $1% in più senza ")
+    .replace(/-(\d+)% punti al minuto con /g, "rende il $1% in meno con ")
+    .replace(/,?\s*ritmo alto \(totale ~(\d+)\)/g, " · partita veloce (~$1 punti in tutto)")
+    .replace(/,?\s*ritmo basso \(totale ~(\d+)\)/g, " · partita lenta (~$1 punti in tutto)")
+    .replace(/,?\s*partita a senso unico \(margine atteso \+?(\d+)\)/g, " · partita squilibrata (scarto atteso $1 punti)")
+    .replace(/^[,·\s]+|[,·\s]+$/g, "");
+}
 function excludedCard() {
   const E = (D.escluse || []).filter(x => x.partite && x.partite.length);
   if (!E.length) return "";
   const t = today(), nR = E.reduce((s, x) => s + x.partite.filter(p => p.rosa.length).length, 0);
   const vs = s => { const [d, o] = s.split(" "); return `${o} del ${dmy(d)}`; };
+  // motivo più frequente (di solito "assente dal calendario Dunkest"): detto una volta in testa, non su ogni riga
+  const mot = E.flatMap(x => x.partite.map(p => p.motivo)), common = mot.sort((a, b) => mot.filter(v => v === b).length - mot.filter(v => v === a).length)[0];
   const row = p => {
     const why = p.squadre.filter(s => p.squadre.length === 1 || (p.rosa_sq || []).includes(s))   // l'altra partita: della squadra non valida o di quelle della rosa
       .map(s => p.riposo.includes(s) ? `${esc(s)} senza altre partite valide: a riposo, prende la media` : p.altra[s] ? `per ${esc(s)} conta quella con ${esc(vs(p.altra[s]))}` : "").filter(Boolean);
-    return `<li${p.rosa.length ? ' class="mine"' : ""}><b>${dow(p.data)} ${dmy(p.data)} · ${esc(p.trasf)} @ ${esc(p.casa)}</b>
-      <span class="muted">${esc(p.motivo)}${why.length ? " · " + why.join(" · ") : ""}</span>
-      ${p.rosa.length ? `<span class="pill mine-tag">tua rosa: ${p.rosa.map(n => esc(surname(n))).join(", ")}</span>` : ""}</li>`; };
+    const own = p.motivo !== common ? esc(p.motivo) : "";
+    return `<li${p.rosa.length ? ' class="mine"' : ""}><span class="ex-h"><b>${dow(p.data)} ${dmy(p.data)} · ${esc(p.trasf)} @ ${esc(p.casa)}</b>${p.rosa.length ? `<span class="pill mine-tag">${p.rosa.map(n => esc(surname(n))).join(", ")}</span>` : ""}</span>
+      ${own || why.length ? `<span class="muted">${[own, ...why].filter(Boolean).join(" · ")}</span>` : ""}</li>`; };
   // in vista quelle che riguardano la tua rosa; le altre in un elenco che si apre
   const grp = x => { const M = x.partite.filter(p => p.rosa.length), O = x.partite.filter(p => !p.rosa.length);
     return `<div class="ex-g"><div class="lab">G${x.giornata} · ${dmy(x.dal)}–${dmy(x.al)}${x.dal <= t && t <= x.al ? " · in corso" : x.dal > t ? " · prossima" : ""}</div>
     ${M.length ? `<ul class="ex-l">${M.map(row).join("")}</ul>` : `<p class="muted" style="margin:0;font-size:var(--fs-s)">Nessuna riguarda la tua rosa.</p>`}
     ${O.length ? `<details><summary><span>${M.length ? "Altre" : "Le"} ${O.length} ${O.length === 1 ? "partita" : "partite"}</span></summary><ul class="ex-l">${O.map(row).join("")}</ul></details>` : ""}</div>`; };
   return foldCard("escl", "Partite che non contano", nR ? `${nR} della tua rosa` : `${E.reduce((s, x) => s + x.partite.length, 0)} partite`,
-    `${E.map(grp).join("")}<p class="note" style="margin:0">Partite NBA vere giocate nei giorni della giornata che per Dunkest non contano lì: chi gioca solo quelle non prende punti in quella giornata (o prende la media, se la sua squadra è a riposo).</p>`);
+    `${common ? `<p class="muted" style="margin:0;font-size:var(--fs-s)">Dove non è scritto altro: ${esc(common)}. In arancio i giocatori della tua rosa.</p>` : ""}${E.map(grp).join("")}<p class="note" style="margin:0">Partite NBA vere giocate nei giorni della giornata che per Dunkest non contano lì: chi gioca solo quelle non prende punti in quella giornata (o prende la media, se la sua squadra è a riposo).</p>`);
 }
 
 // Cambi di rosa consigliati per la giornata (la formazione la decidi tu turno per turno)
@@ -3200,7 +3216,7 @@ function renderOcc() {
         <div class="occ-m">${ic("r-" + (ROLE_LONG[o.ruolo] ? o.ruolo : "C"), "ic-s")} ${ROLE_LONG[o.ruolo] || "Centro"} · ${esc(o.squadra)} · ${cr(o.crediti)} crediti</div>
         <div class="occ-k"><span><b>${num(o.punti_per_giornata)}</b><small>pt/giornata</small></span><span class="${o.plus_cr > 0 ? "up" : "down"}"><b>${sign(o.plus_cr, 2)}</b><small>cr attesi</small></span>
           <span class="gd" aria-label="Giornate">${(o.giornate || []).map(x => `<span>${esc(x)}</span>`).join("")}</span></div>
-        <div class="occ-r">${esc(o.motivo || "")}</div>
+        <div class="occ-r">${esc(plainNote(o.motivo || ""))}</div>
         ${same.length && !mine.has(o.nome) ? `<div class="occ-s">Nella tua rosa, stesso ruolo e prezzo simile: <b style="color:var(--fg)">${esc(same.join(", "))}</b></div>` : ""}
       </div></article>`;
   }).join("");
