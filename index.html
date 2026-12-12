@@ -2377,7 +2377,7 @@ function todoCard(dec) {
     const inj = info.infortunio, abs = info.assente;
     if ((inj && !/available/i.test(inj.stato)) || (abs != null && abs < 1))
       items.push(it("warn", `${esc(n)}: ${esc(inj ? inj.stato : "in dubbio")}${abs != null ? ` <span class="muted">(gioca al ${Math.round(abs * 100)}%)</span>` : ""}`,
-        `${inj ? esc(inj.motivo) + " · " : ""}${rientroTxt(info) ? esc(rientroTxt(info)) + " · " : ""}${g.giocatori.some(p => p.nome === n) ? "nel piano" : "nella tua rosa"}`));
+        `${inj ? esc(injPart(inj.motivo)) + " · " : ""}${rientroTxt(info) ? esc(rientroTxt(info)) + " · " : ""}${g.giocatori.some(p => p.nome === n) ? "nel piano" : "nella tua rosa"}`));
   });
   const sw = `<button type="button" class="dec-t" data-decide aria-pressed="${!!dec}"><span class="dec-k" aria-hidden="true"></span>Solo da decidere</button>`;
   if (dec) return `<div class="card todo dec-c">${head(`Da fare ora`, `${esc(g.label)} · ${when}`)}${sw}<ol class="chain">${items.join("")}</ol>
@@ -2543,7 +2543,7 @@ function sourcesBlock(c) {
 function disagreements() {
   const c = D.confronto || [];
   if (!c.length) return "";
-  const L = c.slice(0, 15), rows = moreRows(L.map(x => `<tr><td>${esc(x.nome)}<br><small class="muted">${esc(x.squadra)} · ${cr(x.crediti)}${x.mio ? ` · <b style="color:var(--accent-text)">in rosa/piano</b>` : ""}</small></td>
+  const L = c.slice(0, 15), rows = moreRows(L.map(x => `<tr><td>${esc(x.nome)}<br><small class="muted">${esc(x.squadra)} · ${cr(x.crediti)}${x.mio ? ` · <b style="color:var(--accent-text);white-space:nowrap">rosa/piano</b>` : ""}</small></td>
     <td>${num(x.modello.min, 0)} / ${num(x.modello.punti, 0)}</td>
     <td>${x.FantasyPros ? num(x.FantasyPros.min, 0) + " / " + num(x.FantasyPros.punti, 0) : "–"}</td>
     <td>${x.ESPN ? num(x.ESPN.min, 0) + " / " + num(x.ESPN.punti, 0) : "–"}</td>
@@ -2871,14 +2871,14 @@ function renderPrezzi() {
     const grid = [0, .5, 1].map(f => { const v = mn + (mx - mn) * f, y = Y(v).toFixed(1);
       return `<line x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}" stroke="${f ? "var(--line)" : "var(--line-2)"}"/>
       <text x="${pl - 6}" y="${(+y + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--muted)">${num(v)}</text>`; }).join("");
-    const lx = X(tot.length - 1), anchor = snaps.length > 1 ? "end" : "middle";
+    const lx = X(tot.length - 1), anchor = snaps.length > 1 ? "end" : "middle", pzStep = Math.max(1, Math.ceil(snaps.length / 6));
     chart = `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Valore della rosa per giornata">
       <defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:var(--c-hi);stop-opacity:.26"/><stop offset="1" style="stop-color:var(--c-hi);stop-opacity:0"/></linearGradient></defs>${grid}
       <polygon class="ar" points="${X(0).toFixed(1)},${base} ${pts} ${lx.toFixed(1)},${base}" fill="url(#${gid})"/>
       <polyline class="ln" pathLength="1" points="${pts}" fill="none" stroke="var(--c-hi)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       ${tot.map((v, i) => `<circle class="pt" data-k="${i}" cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${i === tot.length - 1 ? 5 : 4}" fill="${i === tot.length - 1 ? "var(--c-hi)" : "var(--surface)"}" stroke="${i === tot.length - 1 ? "var(--surface)" : "var(--c-hi)"}" stroke-width="2"/>
       <circle class="hit" data-hl="${i}" data-tip="${esc(snaps[i])}: ${num(v)} crediti" cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="16" fill="transparent"/>
-      <text x="${X(i).toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="11"${i === tot.length - 1 ? ` font-weight="700" fill="var(--fg)"` : ` fill="var(--muted)"`}>${esc(snaps[i])}</text>`).join("")}
+      ${i === tot.length - 1 || (i % pzStep === 0 && tot.length - 1 - i >= pzStep / 2) ? `<text x="${X(i).toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="11"${i === tot.length - 1 ? ` font-weight="700" fill="var(--fg)"` : ` fill="var(--muted)"`}>${esc(snaps[i])}</text>` : ""}`).join("")}
       <text class="pt" x="${lx.toFixed(1)}" y="${(tot.at(-1) < tot.at(-2) ? Math.min(Y(tot.at(-1)) + 22, base - 5) : Y(tot.at(-1)) - 11).toFixed(1)}" text-anchor="${anchor}" font-size="13" font-weight="700" fill="var(--fg)">${num(tot.at(-1))} cr</text></svg></div>`;
     chart = viz("pz", "Valore della rosa", chart, vtab("Valore della rosa per fotografia", ["Fotografia", "Valore (cr)", "Variazione"], tot.map((v, i) => [esc(snaps[i]), num(v), i ? sign(v - tot[i - 1]) : "–"])));
   }
@@ -3226,6 +3226,18 @@ function renderOcc() {
     ${occ.length ? `<div class="occ-list chain">${cards}</div>` : `<div class="empty">${ICON.star}<b>Nessuna occasione al momento</b>Compaiono quando un titolare si ferma e un giocatore economico eredita i suoi minuti.<button type="button" class="btn-o" data-occ="mkt">Cerca nel Mercato</button></div>`}`;
 }
 
+// Infortuni dall'app Dunkest (in inglese): parte del corpo e stato in italiano, solo per la lettura
+const INJ_IT = {Knee: "Ginocchio", Ankle: "Caviglia", Hamstring: "Bicipite femorale", Foot: "Piede", Shoulder: "Spalla", Calf: "Polpaccio",
+  Back: "Schiena", Groin: "Inguine", Achilles: "Tendine d'Achille", Toe: "Dito del piede", Illness: "Malattia", Thumb: "Pollice", Hand: "Mano",
+  Heel: "Tallone", Neck: "Collo", Quadriceps: "Quadricipite", Quad: "Quadricipite", Leg: "Gamba", Personal: "Motivi personali", Hip: "Anca",
+  Wrist: "Polso", Elbow: "Gomito", Finger: "Dito", Concussion: "Commozione cerebrale", Abdomen: "Addome", Oblique: "Obliquo", Rest: "Riposo",
+  Chest: "Petto", Face: "Viso", Eye: "Occhio", Shin: "Tibia", Hamstrings: "Bicipite femorale", Suspension: "Squalifica", Fibula: "Perone", Pelvis: "Bacino"};
+const MESI_EN = {Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12};
+const injPart = m => INJ_IT[String(m || "").trim()] || m;
+const injState = s => String(s || "")
+  .replace(/Expected to be out until at least (\w{3}) (\d{1,2})/, (_, mo, d) => MESI_EN[mo] ? `fuori almeno fino al ${d}/${MESI_EN[mo]}` : _)
+  .replace(/Out for the season/i, "fuori per la stagione").replace(/Game Time Decision/i, "in dubbio fino alla partita")
+  .replace(/^Questionable$/i, "in dubbio").replace(/^Doubtful$/i, "difficile che giochi").replace(/^Probable$/i, "probabile").replace(/^Out$/i, "fuori");
 function renderInf() {
   const mine = new Set(D.rosa);
   const planned = new Set(D.piano.giornate.flatMap(g => g.giocatori.map(p => p.nome)));
@@ -3234,7 +3246,7 @@ function renderInf() {
   const pill = s => isOut(s) ? `<span class="pill out">${ic("lo")}Fuori</span>` : `<span class="pill q">${ic("mid")}In dubbio</span>`;
   const rosterHits = L.filter(i => mine.has(i.nome) || planned.has(i.nome));
   const row = (i, k = 0) => `<div class="inj-row${mine.has(i.nome) ? " mine" : ""}${k >= 12 ? " more" : ""}"${k >= 12 ? " hidden" : ""}><span class="who">${esc(i.nome)} <span class="muted">· ${esc(i.squadra)}</span>${mine.has(i.nome) ? ` <span class="pill mine-tag">tua rosa</span>` : planned.has(i.nome) ? ` <span class="pill mine-tag">nel piano</span>` : ""}</span>${pill(i.stato)}
-    <span class="why">${esc(i.motivo)}: ${esc(i.stato)}</span><span class="when">${i.data ? dmy(i.data) : ""}</span></div>`;
+    <span class="why">${esc(injPart(i.motivo))}: ${esc(injState(i.stato))}</span><span class="when">${i.data ? dmy(i.data) : ""}</span></div>`;
   const outN = rosterHits.filter(i => isOut(i.stato)).length, others = L.filter(i => !rosterHits.includes(i));
   // fonte non aggiornata: niente "tutti disponibili" (una lista vuota non vuol dire che stanno tutti bene)
   const src = (D.fonti || []).find(f => /infortun/i.test(f.nome)), stale = !!src && !src.ok;
@@ -3462,7 +3474,7 @@ function showSheet(p0, src) {
     p.p_gioca != null && p.ruolo !== "HC" && !isRest(p) ? [`Probabilità di giocare`, `<b>${Math.round(p.p_gioca * 100)}%</b>${p._adj ? ` <span class="muted">· tua stima (il modello dice ${Math.round(p._auto * 100)}%)</span>` : ""}`] : null,
     seGioca(p) ? [`Punti se gioca`, `<b>${num(seGioca(p))}</b> <span class="muted">· i ${num(p.punti)} attesi sono già ridotti al&nbsp;${Math.round(p.p_gioca * 100)}%</span>`] : null,
     info.quintetto ? [`Quintetto`, `${info.quintetto.titolare ? "<b>Titolare</b>" : "<b>Dalla panchina</b>"} · ${info.quintetto.confermato ? "confermato" : "previsto"} (${esc(info.quintetto.partita.split(" in ")[0])})`] : null,
-    info.infortunio ? [`Infortunio`, `<span class="pill q">${esc(info.infortunio.motivo)}</span> ${esc(info.infortunio.stato)}`] : null,
+    info.infortunio ? [`Infortunio`, `<span class="pill q">${esc(injPart(info.infortunio.motivo))}</span> ${esc(injState(info.infortunio.stato))}`] : null,
     rientroTxt(info) ? [`Rientro`, `<span class="rtr">${esc(rientroTxt(info, true))}</span> <span class="muted">${esc(rientroTxt(info).slice(rientroTxt(info, true).length).trim())}</span>`] : null,
     isCap ? [`Fascia`, `<span class="badge-inline">C</span> capitano nel piano`] : null
   ].filter(Boolean);
