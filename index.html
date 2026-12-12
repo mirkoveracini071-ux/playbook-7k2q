@@ -1326,11 +1326,16 @@ h1,h2,h3,.vh h2,.alt-h b,.occ-h b,.mkt-fh b,.tour h2,.shv-h b{text-wrap:balance}
 .gm-p{position:relative;height:76px;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:2px;border-bottom:1px solid var(--line-2)}
 .gm-c{position:relative;min-width:0;cursor:pointer}
 .gm-c i{position:absolute;left:50%;width:min(24px,72%);transform:translateX(-50%);background:var(--c-base);border-radius:4px 4px 0 0}
-.gm-c i.neg{border-radius:0 0 4px 4px}
+.gm-c i.neg{border-radius:0 0 4px 4px;background:var(--hatch-bad);box-shadow:inset 0 0 0 1.5px var(--neg)}
 .gm-c.on i{background:var(--c-hi)}
 .gm-z{position:absolute;left:0;right:0;height:0;border-top:1px solid var(--line-2)}
 .gm-x{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:2px;font-size:var(--fs-xs);color:var(--muted);text-align:center}
 .gm-x .on{color:var(--fg);font-weight:700}
+.gm-c.ghost i{background:transparent;border:1px dashed var(--c-base);border-bottom:0}
+.tr-c .gm-x{white-space:nowrap}
+.tr-m{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed var(--fg);opacity:.55;z-index:1;pointer-events:none}
+.tr-m b{position:absolute;right:0;bottom:3px;font:600 var(--fs-xs)/1 var(--body);color:var(--fg);background:var(--surface);padding:0 3px}
+.lv-how{border-top:0}.lv-how summary{font-size:var(--fs-s,.88rem)}
 @media (max-width:380px){.gm-w{gap:var(--sp-2)}.gm-h .lab{font-size:var(--fs-xs);letter-spacing:.04em}}
 /* mappa dei turni: giocatori × turni, celle di una sola tinta (chiaro = pochi punti attesi, scuro = tanti) */
 .tmap-d > summary{font-weight:600}
@@ -2173,7 +2178,7 @@ function daysCard(i) {
   const G = D.piano.giornate; if (G.length < 2) return "";
   const useCr = G.every(g => g.plus_cr != null);
   const M = [["punti", "Punti attesi", g => g.punti, v => num(v), "punti"],
-    ["malus", "Malus cambi", g => g.malus || 0, v => v ? "−" + num(v, 0) : "0", "punti"],
+    ["malus", "Malus cambi", g => -(g.malus || 0), v => v ? "−" + num(-v, 0) : "0", "punti"],
     useCr ? ["cr", "Crediti attesi", g => g.plus_cr, v => sign(v, 2), "crediti"] : ["plus", "Plus attesa", g => g.plus, v => sign(v), "punti sopra il pareggio"]];
   const panel = ([k, t, f, fmt, u]) => {
     const vs = G.map(f), mn = Math.min(0, ...vs), mx = Math.max(0, ...vs), span = (mx - mn) || 1, z = (0 - mn) / span * 100;
@@ -2310,7 +2315,7 @@ function setDecide(on) {
   say(on ? "Solo da decidere: cambi, capitano e avvisi" : "Squadra completa");
   document.querySelector("#v-form [data-decide]")?.focus({preventScroll: true});
 }
-// Le tre scelte di Opzioni (stessa fonte: data/alternative.json) per la giornata dei cambi: punti attesi (malus compreso)
+// Le scelte principali di Opzioni (stessa fonte: data/alternative.json) per la giornata dei cambi: punti attesi (malus compreso)
 // e guadagno per cambio rispetto a "Non toccare nulla". Se la consigliata non batte "non toccare" lo dice: i cambi
 // puntano alle giornate dopo (plusvalenze, calendario). La consigliata resta in vista comunque.
 function optCompare(g) {
@@ -2318,10 +2323,10 @@ function optCompare(g) {
   if (!A || !(A.opzioni || []).length || !(A.giornata === g.label || String(A.giornata || "").startsWith(g.label + " "))) return null;
   // riferimento senza cambi: "Non toccare nulla", oppure un'altra opzione che non cambia nessuno (quando coincidono,
   // la pipeline tiene solo la prima: 01/11 "Solo punti" con 0 cambi e niente "Non toccare", e il confronto spariva)
-  const by = t => A.opzioni.find(o => o.tag === t), rec = by("consigliata"), att = by("attacco"),
+  const by = t => A.opzioni.find(o => o.tag === t), rec = by("consigliata"), att = by("attacco"), cau = by("cauta"),
     fer = by("ferma") || A.opzioni.find(o => o !== rec && !(o.fuori || []).length);
   if (!rec || !fer) return null;
-  const L = [[rec, "Consigliata"], [att, "Solo punti"], [fer, "Non toccare"]].filter((x, k, all) => x[0] && all.findIndex(y => y[0] === x[0]) === k);
+  const L = [[rec, "Consigliata"], [att, "Solo punti"], [cau, "Prudente"], [fer, "Non toccare"]].filter((x, k, all) => x[0] && all.findIndex(y => y[0] === x[0]) === k);
   const best = Math.max(...L.map(([o]) => o.punti));
   const rows = L.map(([o, l]) => { const k = (o.fuori || []).length, d = o.punti - fer.punti, pc = k ? d / k : null;
     return `<li class="${o === rec ? "rec" : ""}${o.punti === best ? " best" : ""}"><span class="o3-n">${l}<small>${k ? `${k} ${k === 1 ? "cambio" : "cambi"}` : "nessun cambio"}</small></span>
@@ -2429,7 +2434,7 @@ function liveCard() {
     <div class="lv-leg"><span><i class="lv-k d"></i>fatti</span><span><i class="lv-k r"></i>da giocare</span></div>` : "";
   const est = todo.length ? `<div class="kpis" style="--n:2"><div class="kpi hi"><b>${num(end)}</b><span>stima a fine giornata</span></div>
       <div class="kpi"><b class="${vsM == null ? "" : vsM >= 0 ? "up" : "down"}">${vsM == null ? "–" : sign(vsM)}</b><span>${media != null ? `sulla tua media (${num(media)})` : "media non ancora disponibile"}</span></div></div>
-    <p class="note" style="margin:0">Stima: ${num(tot)} fatti + ${num(rest)} di ${todo.map(p => `${esc(surname(p.nome))} (${esc(DR[p.nome].partita)}, ${num(DR[p.nome].stima)}${p.capitano ? " ×1,5" : p.slot === "panchina" ? " ×0,5" : ""})`).join(", ")}. Il piano parte dalla giornata dopo: per la partita di stanotte uso il "se gioca" del modello della prossima giornata per la presenza (avversario diverso), o la media Dunkest.</p>` : "";
+    <details class="lv-how"><summary><span>Come è fatta la stima</span></summary><p class="note" style="margin:0">Stima: ${num(tot)} fatti + ${num(rest)} di ${todo.map(p => `${esc(surname(p.nome))} (${esc(DR[p.nome].partita)}, ${num(DR[p.nome].stima)}${p.capitano ? " ×1,5" : p.slot === "panchina" ? " ×0,5" : ""})`).join(", ")}. Il piano parte dalla giornata dopo: per la partita di stanotte uso il "se gioca" del modello della prossima giornata per la presenza (avversario diverso), o la media Dunkest.</p></details>` : "";
   return `<div class="card live">${head(`<span class="live-dot" aria-hidden="true"></span>In diretta · G${G.number}`, `al ${dmy(dd)} · ${hh}`)}
     <div class="kpis" style="--n:2"><div class="kpi hi"><b>${num(tot)}</b><span>punti finora</span></div><div class="kpi"><b>${A.filter(p => p.giocata).length}/${A.length}</b><span>hanno giocato</span></div></div>
     ${est}${bar}
@@ -2440,6 +2445,17 @@ function liveCard() {
 
 // La tua giornata (in corso o ultima) dallo storico per giornata (data/fonti/storico_squadra.csv): numeri della giornata
 // e della stagione separati, andamento giornata per giornata, giocatori dell'ultima giornata finita
+// Colonne della stagione: una per giornata, stessa scala da zero, linea tratteggiata = media delle giornate finite,
+// in arancio l'ultima; tocca una colonna per punti, posizione e cambi.
+function trendCols(H, media) {
+  const mx = Math.max(...H.map(r => r.punti), media || 0, 1), step = Math.max(1, Math.ceil(H.length / 7));
+  const lastFin = H.map(r => r.stato !== "in corso").lastIndexOf(true);
+  const cols = H.map((r, j) => `<span class="gm-c${j === lastFin ? " on" : ""}${r.stato === "in corso" ? " ghost" : ""}" style="--k:${j}" tabindex="0" data-tip="${esc(`G${r.giornata}: ${num(r.punti)} punti${r.posizione ? `, ${r.posizione.toLocaleString("it-IT")}°` : ""}${r.cambi ? `, ${r.cambi} cambi` : ""}${r.stato === "in corso" ? " (in corso)" : ""}`)}"><i style="bottom:0;height:${Math.max(r.punti / mx * 100, r.punti ? 1.5 : 0).toFixed(1)}%"></i></span>`).join("");
+  const lab = H.map((r, j) => `<span${j === lastFin ? ' class="on"' : ""}>${j === H.length - 1 || j === lastFin || (j % step === 0 && Math.min(H.length - 1, lastFin) - j >= step / 2) ? `G${r.giornata}` : ""}</span>`).join("");
+  return `<div class="tr-c" role="img" aria-label="${esc(H.map(r => `G${r.giornata} ${num(r.punti)} punti`).join(", "))}">
+    <div class="gm-p" style="--n:${H.length};height:96px">${media != null ? `<span class="tr-m" style="bottom:${(media / mx * 100).toFixed(1)}%"><b>media ${num(media)}</b></span>` : ""}${cols}</div>
+    <div class="gm-x" style="--n:${H.length}" aria-hidden="true">${lab}</div></div>`;
+}
 function lastDay() {
   const H = (D.storico || []).filter(r => r.punti != null);
   const u = D.app && D.app.ultima, sq = (D.app && D.app.squadra) || {};
@@ -2464,7 +2480,8 @@ function lastDay() {
     <div class="kpis" style="--n:3"><div class="kpi"><b>${sq.position || cur.posizione ? `${(sq.position || cur.posizione).toLocaleString("it-IT")}°` : "–"}</b><span>classifica generale</span></div>
       <div class="kpi"><b>${num(sq.total_pts ?? cur.punti_totali ?? 0)}</b><span>punti totali</span></div>
       <div class="kpi"><b>${media != null ? num(media) : "–"}</b><span>media a giornata</span></div></div>
-    ${H.length > 1 ? `<div><div class="lab" style="margin-bottom:6px">Giornata per giornata</div>${trend}</div>` : ""}
+    ${H.length > 1 ? `<div><div class="lab" style="margin-bottom:6px">Giornata per giornata</div>${trendCols(H, media)}
+      <details><summary><span>Tutte le ${H.length} giornate</span></summary>${trend}</details></div>` : ""}
     ${u ? `<details><summary><span>Giocatori della G${u.numero}${live ? " (ultima finita)" : ""}</span></summary><div class="scroll"><table class="lastday"><thead><tr><th>Giocatore</th><th>Punti</th><th>Prezzo</th></tr></thead><tbody>${rows}</tbody></table></div></details>` : ""}
     <p class="note" style="margin:0">La posizione è quella generale letta dall'app${H.some(r => !r.posizione) ? "; per le giornate prima dello storico (dal 24/10) non c'è" : ""}. La media conta solo le giornate finite.</p></div>`;
 }
@@ -2807,13 +2824,17 @@ function teamValueCard() {
   const vals = H.map(r => r.totale), mn = Math.min(...vals) - .6, mx = Math.max(...vals) + .6;
   const X = i => H.length === 1 ? (pl + W - pr) / 2 : pl + 18 + i * (W - pl - pr - 36) / (H.length - 1), Y = v => base - (v - mn) / (mx - mn) * (base - top);
   const pts = vals.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
+  // con tante giornate le etichette si sovrappongono: valore solo su prima, ultima e massimo; asse ogni 2-5 giornate
+  const iMax = vals.indexOf(Math.max(...vals)), tvLab = new Set([0, H.length - 1, ...(Math.abs(iMax - (H.length - 1)) > 2 && iMax > 2 ? [iMax] : [])]);
+  const tvStep = Math.max(1, Math.ceil(H.length / 6));
   const grid = [0, .5, 1].map(f => { const v = mn + (mx - mn) * f, y = Y(v).toFixed(1);
     return `<line x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}" stroke="${f ? "var(--line)" : "var(--line-2)"}"/><text x="${pl - 6}" y="${(+y + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--muted)">${num(v)}</text>`; }).join("");
   const svg = `<div class="chart"><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Valore della squadra per giornata: ${H.map(r => `G${r.giornata} ${num(r.totale)} crediti`).join(", ")}">${grid}
     ${H.length > 1 ? `<polyline points="${pts}" fill="none" stroke="var(--c-hi)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` : ""}
     ${H.map((r, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(r.totale).toFixed(1)}" r="${i === H.length - 1 ? 5 : 4}" fill="${i === H.length - 1 ? "var(--c-hi)" : "var(--surface)"}" stroke="${i === H.length - 1 ? "var(--surface)" : "var(--c-hi)"}" stroke-width="2"/>
-      <text x="${X(i).toFixed(1)}" y="${(Y(r.totale) - 10).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">${num(r.totale)}</text>
-      <text x="${X(i).toFixed(1)}" y="${Hh - 6}" text-anchor="middle" font-size="11" fill="${i === H.length - 1 ? "var(--fg)" : "var(--muted)"}"${i === H.length - 1 ? ' font-weight="700"' : ""}>G${r.giornata}</text>`).join("")}</svg></div>
+      ${tvLab.has(i) ? `<text x="${(X(i) + (i === 0 ? 6 : 0)).toFixed(1)}" y="${(i === 0 ? Y(r.totale) + 16 : Y(r.totale) - 10).toFixed(1)}" text-anchor="${i === 0 ? "start" : i === H.length - 1 ? "end" : "middle"}" font-size="12" font-weight="700" fill="var(--fg)">${num(r.totale)}</text>` : ""}
+      ${(i === H.length - 1 || (i % tvStep === 0 && H.length - 1 - i >= tvStep / 2)) ? `<text x="${X(i).toFixed(1)}" y="${Hh - 6}" text-anchor="middle" font-size="11" fill="${i === H.length - 1 ? "var(--fg)" : "var(--muted)"}"${i === H.length - 1 ? ' font-weight="700"' : ""}>G${r.giornata}</text>` : ""}
+      <circle class="hit" data-tip="G${r.giornata}: ${num(r.totale)} crediti" tabindex="0" cx="${X(i).toFixed(1)}" cy="${Y(r.totale).toFixed(1)}" r="9" fill="transparent"/>`).join("")}</svg></div>
     <ul class="tv-l">${H.map(r => `<li><b>G${r.giornata}</b><span>rosa ${r.valore_rosa != null ? num(r.valore_rosa) : "–"} + banca ${r.banca != null ? num(r.banca) : "–"}</span><span class="${r.plusvalenza > 0 ? "up" : r.plusvalenza < 0 ? "down" : "muted"}">${r.plusvalenza != null ? `plus ${sign(r.plusvalenza)}` : r.stato === "in corso" ? "plus a fine giornata" : "plus –"}</span></li>`).join("")}</ul>`;
   const table = vtab("Valore della squadra per giornata", ["Giornata", "Rosa", "Banca", "Totale", "Plusvalenza"],
     H.map(r => [`G${r.giornata}${r.stato === "in corso" ? " (in corso)" : ""}`, r.valore_rosa != null ? num(r.valore_rosa) : "–", r.banca != null ? num(r.banca) : "–", num(r.totale), r.plusvalenza != null ? sign(r.plusvalenza) : "–"]));
