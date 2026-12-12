@@ -2877,7 +2877,7 @@ function renderAlt() {
   const span = Math.ceil(Math.max(ALT_NOISE * 2, ...O.map(o => Math.abs(dl(o)))));
   const pos = v => (50 + v / span * 48).toFixed(1);
   const cls = d => d > ALT_NOISE ? "up" : d < -ALT_NOISE ? "down" : "";
-  const tag = o => o.tag === "consigliata" ? '<span class="pill mine-tag">consigliata</span>' : o.tag === "scartata" ? '<span class="pill out">sconsigliata</span>' : o.tag === "prudente" ? '<span class="pill q">piano B</span>' : o.tag === "riserva" ? '<span class="pill q">riserva</span>' : "";
+  const tag = o => o.tag === "consigliata" ? '<span class="pill mine-tag">consigliata</span>' : o.tag === "scartata" ? '<span class="pill out">sconsigliata</span>' : o.tag === "prudente" ? '<span class="pill q">piano B</span>' : o.tag === "cauta" ? '<span class="pill q">meno cambi</span>' : o.tag === "riserva" ? '<span class="pill q">riserva</span>' : "";
   const cambi = n => `${n} ${n === 1 ? "cambio" : "cambi"}`;
   const gl = String(A.giornata || "").split(" ")[0] || "giornata", nG = D.piano.giornate.length;
   const rows = O.map((o, k) => {
