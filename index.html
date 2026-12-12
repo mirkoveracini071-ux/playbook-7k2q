@@ -346,7 +346,13 @@ details b{color:var(--accent-text)}
 .tips li{display:grid;grid-template-columns:24px 1fr;gap:var(--sp-2h);align-items:start;counter-increment:t;line-height:1.4}
 .tips li::before{content:counter(t);width:24px;height:24px;border-radius:var(--r-pill);display:grid;place-items:center;background:var(--board-accent);color:#1a0b00;font:800 .9rem/1 var(--display)}
 .tips b{color:#fff}
-.lv-bar{position:relative;height:12px;border-radius:var(--r-pill);background:rgba(255,255,255,.08);margin-top:22px}
+.lv-bar{position:relative;height:10px;border-radius:var(--r-pill);background:rgba(255,255,255,.08);margin-top:18px}
+.lv-s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2);font-variant-numeric:tabular-nums}
+.lv-s > span{display:grid;gap:3px;min-width:0;padding:8px 10px;border-radius:var(--r-s,10px);background:rgba(255,255,255,.05)}
+.lv-s b{font:800 var(--fn-m,1.6rem)/1 var(--display);color:var(--board-ink)}.lv-s b.hi{color:var(--board-accent)}
+.lv-s small{font-size:var(--fs-xs);letter-spacing:.04em;color:var(--board-muted);line-height:1.25}
+.lv-s em{font-style:normal;font-weight:700}.lv-s em.up{color:var(--on-dark-up)}.lv-s em.down{color:var(--on-dark-down)}
+.live details{border-top-color:var(--board-line)}.lv-pl summary small{font-weight:400}
 .lv-bar > i{position:absolute;top:0;bottom:0;border-radius:var(--r-pill);transform-origin:0 50%}
 .lv-d{left:0;width:var(--w);background:var(--board-accent);box-shadow:0 0 12px var(--glow)}
 .lv-r{left:var(--x);width:var(--w);background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--board-accent) 55%,transparent) 0 4px,transparent 4px 8px)}
@@ -358,7 +364,7 @@ details b{color:var(--accent-text)}
 .lv-k.d{background:var(--board-accent)}.lv-k.r{background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--board-accent) 55%,transparent) 0 3px,transparent 3px 6px)}
 .live-t{display:grid}
 .live-h{font:700 var(--fs-xs) var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--board-muted);padding:12px 0 4px;border-bottom:1px solid var(--board-line)}
-.live-row{display:grid;grid-template-columns:1fr auto 3.2em;gap:2px 12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--board-line);font-variant-numeric:tabular-nums}
+.live-row{display:grid;grid-template-columns:1fr auto 3.2em;gap:2px 12px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--board-line);font-variant-numeric:tabular-nums}
 .live-row:last-child{border-bottom:0}
 .live-row small{font-size:.8rem}
 .live-row > b{font:800 var(--fn-m)/1 var(--display);text-align:right}
@@ -2434,14 +2440,15 @@ function liveCard() {
   const bar = todo.length ? `<div class="lv-bar" role="img" aria-label="${num(tot)} punti fatti e circa ${num(rest)} ancora da giocare${media != null ? `, contro una media di ${num(media)}` : ""}">
       <i class="lv-d" style="--w:${pc(tot)}%"></i><i class="lv-r" style="--x:${pc(tot)}%;--w:${pc(rest)}%"></i>${media != null ? `<b class="lv-m" style="--x:${pc(media)}%"><span>media</span></b>` : ""}</div>
     <div class="lv-leg"><span><i class="lv-k d"></i>fatti</span><span><i class="lv-k r"></i>da giocare</span></div>` : "";
-  const est = todo.length ? `<div class="kpis" style="--n:2"><div class="kpi hi"><b>${num(end)}</b><span>stima a fine giornata</span></div>
-      <div class="kpi"><b class="${vsM == null ? "" : vsM >= 0 ? "up" : "down"}">${vsM == null ? "–" : sign(vsM)}</b><span>${media != null ? `sulla tua media (${num(media)})` : "media non ancora disponibile"}</span></div></div>
-    <details class="lv-how"><summary><span>Come è fatta la stima</span></summary><p class="note" style="margin:0">Stima: ${num(tot)} fatti + ${num(rest)} di ${todo.map(p => `${esc(surname(p.nome))} (${esc(DR[p.nome].partita)}, ${num(DR[p.nome].stima)}${p.capitano ? " ×1,5" : p.slot === "panchina" ? " ×0,5" : ""})`).join(", ")}. Il piano parte dalla giornata dopo: per la partita di stanotte uso il "se gioca" del modello della prossima giornata per la presenza (avversario diverso), o la media Dunkest.</p></details>` : "";
+  // una sola fila di numeri (prima quattro riquadri): fatti, chi ha giocato, stima con lo scarto dalla media
+  const played = A.filter(p => p.giocata).length;
+  const strip = `<div class="lv-s"><span><b class="hi">${num(tot)}</b><small>punti finora</small></span><span><b>${played}/${A.length}</b><small>hanno giocato</small></span>${todo.length ? `<span><b class="hi">${num(end)}</b><small>stima${vsM != null ? ` · <em class="${vsM >= 0 ? "up" : "down"}">${sign(vsM)}</em> sulla media` : ""}</small></span>` : ""}</div>`;
+  const est = todo.length ? `<details class="lv-how"><summary><span>Come è fatta la stima</span></summary><p class="note" style="margin:0">Stima: ${num(tot)} fatti + ${num(rest)} di ${todo.map(p => `${esc(surname(p.nome))} (${esc(DR[p.nome].partita)}, ${num(DR[p.nome].stima)}${p.capitano ? " ×1,5" : p.slot === "panchina" ? " ×0,5" : ""})`).join(", ")}. Il piano parte dalla giornata dopo: per la partita di stanotte uso il "se gioca" del modello della prossima giornata per la presenza (avversario diverso), o la media Dunkest.</p></details>` : "";
   return `<div class="card live">${head(`<span class="live-dot" aria-hidden="true"></span>In diretta · G${G.number}`, `al ${dmy(dd)} · ${hh}`)}
-    <div class="kpis" style="--n:2"><div class="kpi hi"><b>${num(tot)}</b><span>punti finora</span></div><div class="kpi"><b>${A.filter(p => p.giocata).length}/${A.length}</b><span>hanno giocato</span></div></div>
-    ${est}${bar}
+    ${strip}${bar}
     ${tips.length ? `<div class="tips"><ol>${tips.map(x => `<li><span>${x}</span></li>`).join("")}</ol></div>` : ""}
-    <div class="live-t">${rows}</div>
+    <details class="lv-pl"${played ? " open" : ""}><summary><span>${played ? "Punti dei giocatori" : "Giocatori e punti attesi"}</span></summary><div class="live-t">${rows}</div></details>
+    ${est}
     <p class="note">Punti dall'app Dunkest al ${dmy(dd)} alle ${hh} (stima: capitano ×1,5, panchina al 50%). Si aggiornano a ogni "Aggiorna" e nei controlli prima dei turni.</p></div>`;
 }
 
