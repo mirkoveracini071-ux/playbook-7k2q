@@ -2637,6 +2637,7 @@ function renderMod() {
   const parts = [["m-fonti", "Fonti", sourcesCard()], ["m-dif", "Difese", defenseCard()], ["m-scambi", "Cambi di squadra", swapsCard()], ["m-prec", "Precisione", accuracy()], ["m-stag", "Stagione", seasonCard()],
     ["m-sched", "Schedine", paperBets()], ["m-conf", "Altre fonti", disagreements()], ["m-test", "Test", tests],
     ["m-guida", "Guida", `<div class="card">${head("Guida rapida", "3 schermate")}<p class="note">Squadra, Opzioni e Occasioni (con il Mercato) spiegati in breve, come al primo avvio.</p><button type="button" class="btn-o" data-tour style="justify-self:start">${ic("form")}Rivedi la guida</button></div>`]].filter(x => x[2]);
+  if (!parts.some(x => x[0] === modSec)) modSec = parts[0][0];
   const el = document.getElementById("v-mod"), F = D.fonti || [], fOk = F.filter(f => f.ok).length, r = D.registro;
   const kp = [F.length ? [`${fOk}/${F.length}`, "fonti fresche", fOk === F.length] : null,
     t ? [num(t.previsioni.mae_dopo, 2), "errore del test", false] : null,
@@ -2644,24 +2645,19 @@ function renderMod() {
     D.scambi ? [String(D.scambi.misura.cambiati), "cambiano squadra", false] : null].filter(Boolean);
   el.innerHTML = `${vhead("mod", "Modello", "Da dove vengono i numeri, quanto sbagliano e cosa è stato provato.")}
     <div class="kpis board" style="--n:${kp.length}">${kp.map(([v, l, hi]) => `<div class="kpi${hi ? " hi" : ""}"><b>${esc(v)}</b><span>${l}</span></div>`).join("")}</div>
-    <nav class="jump" aria-label="Sezioni del modello">${parts.map(([id, l], k) => `<a href="#${id}" data-jump="${id}"${k ? "" : ' aria-current="true"'}>${l}</a>`).join("")}</nav>
-    ${parts.map(([id, , h]) => `<div class="msec" id="${id}">${h}</div>`).join("")}`;
-  watchSections(el);
+    <nav class="jump" aria-label="Sezioni del modello">${parts.map(([id, l]) => `<a href="#${id}" data-msec="${id}"${id === modSec ? ' aria-current="true"' : ""}>${l}</a>`).join("")}</nav>
+    ${parts.map(([id, , h]) => `<div class="msec" id="${id}"${id === modSec ? "" : " hidden"}>${h}</div>`).join("")}`;
 }
-
-// Indice della vista Modello: si accende la sezione che stai leggendo
-let secObs = null;
-function watchSections(el) {
-  if (secObs) secObs.disconnect();
-  if (!("IntersectionObserver" in window)) return;
+// Modello: una sezione alla volta (prima erano tutte in fila, ~6.700 px su telefono); la scelta resta su questo dispositivo
+let modSec = (() => { try { return localStorage.getItem("modSec") || "m-fonti"; } catch (e) { return "m-fonti"; } })();
+function showModSec(id) {
+  const el = document.getElementById("v-mod"); if (!el || !el.querySelector("#" + id)) return;
+  modSec = id; try { localStorage.setItem("modSec", id); } catch (e) {}
+  el.querySelectorAll(".msec").forEach(x => { x.hidden = x.id !== id; });
   const nav = el.querySelector(".jump");
-  secObs = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    nav.querySelectorAll("a").forEach(a => a.dataset.jump === e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
-    const a = nav.querySelector("[aria-current]");
-    if (a) nav.scrollTo({left: a.offsetLeft - 16, behavior: calm ? "auto" : "smooth"});
-  }), {rootMargin: "-30% 0px -65% 0px"});
-  el.querySelectorAll(".msec").forEach(s => secObs.observe(s));
+  nav.querySelectorAll("a").forEach(a => a.dataset.msec === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  const a = nav.querySelector("[aria-current]"); if (a) nav.scrollTo({left: a.offsetLeft - 16, behavior: calm ? "auto" : "smooth"});
+  if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView({block: "start"});
 }
 
 // La stagione passata giocata dal modello completo: barre in scala con i punti
@@ -4270,6 +4266,7 @@ document.addEventListener("click", e => {
     if (calm || !far) flash(); else { addEventListener("scrollend", flash, {once: true}); setTimeout(flash, "onscrollend" in window ? 900 : 450); }
     return;
   }
+  const ms = e.target.closest("[data-msec]"); if (ms) { e.preventDefault(); showModSec(ms.dataset.msec); return; }
   const jp = e.target.closest("[data-jump]"); if (jp) {
     e.preventDefault();
     document.getElementById(jp.dataset.jump)?.scrollIntoView({behavior: calm ? "auto" : "smooth", block: "start"});
