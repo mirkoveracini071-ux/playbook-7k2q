@@ -172,7 +172,7 @@ code{font-size:.9em;background:var(--surface-2);padding:1px 5px;border-radius:5p
 .thm .f{fill:currentColor;stroke:none}
 .brand-r{display:flex;align-items:center;gap:var(--sp-2h);flex-wrap:wrap;font-size:var(--fs-s)}
 .brand-r small{color:var(--muted);font-size:var(--fs-s)}
-@media (max-width:480px){.brand-r{flex-wrap:nowrap;gap:var(--sp-2)}.brand-r small{white-space:nowrap;font-variant-numeric:tabular-nums}.upd-w{display:none}.brand-r .fresh{min-width:0}.brand-r .fresh .fp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media (max-width:480px){.brand-r{flex-wrap:nowrap;gap:var(--sp-2)}.brand-r small{white-space:nowrap;font-variant-numeric:tabular-nums}.upd-w{display:none}.brand-r .clock,.brand-r small{flex:none}.brand-r .fresh{min-width:0}.brand-r .fresh .fp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .clock{display:inline-flex;align-items:center;gap:var(--sp-1h);background:var(--strip);color:var(--strip-ink);border-radius:var(--r-pill);padding:4px 12px 4px 6px;font-size:var(--fs-s);font-weight:600;white-space:nowrap}
 .clock b{font:800 1.1rem/1 var(--display);color:var(--board-accent);font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .clock svg{width:18px;height:18px;flex:none}
@@ -446,7 +446,7 @@ details b{color:var(--accent-text)}
 .pc .k3 > span + span{box-shadow:-1px 0 0 var(--card-line)}
 .pc .k3 b{display:block;font:800 16.8px/1.05 var(--display);font-variant-numeric:tabular-nums}
 .pc .k3 > span:not(.k) b{font-size:15.2px;font-weight:700}
-.pc .k3 .k b{font-size:22.72px;color:var(--accent-text)}
+.pc .k3 .k b{font-size:20px;line-height:1.1;color:var(--accent-text)}
 .pc .k3 small{display:block;font-size:9.6px;color:var(--card-muted);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pc .ln{display:flex;justify-content:center;gap:2px 7px;background:var(--card);border-top:1px solid var(--card-line);padding:2px 3px 3px;font-size:10.56px;line-height:1.25;color:var(--card-muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
 .pc .ln b{color:var(--card-ink);font-weight:700}
@@ -557,7 +557,7 @@ details b{color:var(--accent-text)}
 .sbs .up{color:var(--good,#1f7a4a)} .sbs .down{color:var(--bad,#c0392b)}
 .mkt-seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface-2);border-radius:var(--r-l);padding:3px;gap:3px}
 .mkt-seg button{border:0;background:none;color:var(--muted);font:inherit;font-weight:700;min-height:44px;border-radius:var(--r-m);cursor:pointer}
-.mkt-seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px var(--shadow)}
+.mkt-seg button[aria-pressed="true"]{background:var(--tab-on);color:var(--fg);box-shadow:var(--sh-tab)}
 .mkt-f{display:grid;gap:var(--sp-2);padding:10px 16px 12px;position:sticky;top:var(--stick-top);z-index:2;margin-inline:-16px;border-radius:0;border-inline:0;box-shadow:0 10px 24px -16px var(--shadow-2)}
 @media (min-width:700px){.mkt-f{margin-inline:0;border-radius:0 0 16px 16px;border-inline:1px solid var(--line)}}
 .mkt-fh{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-2h);padding-inline:4px}
@@ -572,13 +572,29 @@ details b{color:var(--accent-text)}
 .mkt-f .chip-b[aria-pressed="true"]{background:var(--sel-bg);color:var(--sel-fg);border-color:var(--sel-line)}
 .mkt-f select{flex:1 1 140px;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);color:var(--fg);font:inherit;font-size:max(16px,1rem);padding:0 10px}
 .mkt-t td,.mkt-t th{white-space:nowrap;padding-inline:6px}
-.mkt-t td:first-child{white-space:normal;min-width:150px;max-width:176px}
 .mkt-t th:first-child,.mkt-t td:first-child{box-shadow:1px 0 0 var(--line)}
 .mkt-t td:first-child{padding-right:8px}
 .mkt-t td:first-child + td{padding-left:10px}
 .mb{display:block;width:44px;height:4px;margin:4px 0 0 auto;border-radius:2px;background:var(--track);overflow:hidden}
 .mb i{display:block;height:100%;border-radius:2px;background:var(--accent)}
 .mb.ok i{background:var(--pres-ok)}.mb.mid i{background:var(--pres-mid)}.mb.lo i{background:var(--pres-lo)}
+.mk-s{display:block;color:var(--muted);font-size:var(--fs-xs)!important;font-weight:400;white-space:nowrap}
+.mk-s b{color:var(--accent-text)}.mk-s .ic{width:13px;height:13px;vertical-align:-2px;margin-right:2px}
+@media (max-width:767px){   /* telefono: squadra, ruolo e presenza sotto il nome, niente scorrimento di lato */
+  .mk-w{display:none!important}
+  .mkt-t{table-layout:fixed}
+  .mkt-t td,.mkt-t th{padding-inline:3px}
+  .mkt-t th:nth-child(n+2){width:42px}.mkt-t th:nth-child(6){width:50px}.mkt-t th:nth-child(7){width:44px}
+  .mkt-t td:first-child{min-width:0;padding-right:4px}
+  .mkt-t .mn > span{flex:1}
+  .mkt-t .mn-o,.mk-n{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mkt-t .mb{width:36px}
+}
+@media (min-width:768px){
+  .mk-s,.mk-n{display:none}
+  .mkt-t :is(th,td):is(:nth-child(2),:nth-child(3)){text-align:left}
+  .mkt-t .mb{display:inline-block;margin:0 0 0 8px;vertical-align:middle}
+}
 .mkt-sk{gap:var(--sp-2h)}
 .sk-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--sp-2)}
 .mkt-t tbody tr{cursor:pointer}
@@ -633,23 +649,12 @@ details b{color:var(--accent-text)}
 .sk-li .sk:last-child{grid-row:1 / span 2;grid-column:2;height:26px}
 
 /* ——— opzioni di formazione ——— */
-.alt-list{display:grid;gap:var(--sp-3)}
-.alt-list > *,.occ-list > *,.pair > *{min-width:0}
-.alt{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--sp-4);display:grid;gap:var(--sp-3);min-width:0}
-.alt.rec{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
-.alt-h{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap}
-.alt-h b{font:800 var(--fs-h3)/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.occ-list > *,.pair > *{min-width:0}
 .alt-n{font:800 .9rem/1 var(--display);width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;background:var(--fg);color:var(--bg)}
-.alt-k{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:flex-end;font-variant-numeric:tabular-nums}
-.alt-k > span{display:grid;line-height:1.1}
-.alt-k b{font:800 var(--fn-l)/1 var(--display)}
-.alt-k small{font-size:var(--fs-xs);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.alt-sw{display:flex;flex-wrap:wrap;gap:var(--sp-1h)}
-.alt-sw .chip.in{background:color-mix(in srgb,var(--good,var(--accent)) 14%,var(--surface));border-color:color-mix(in srgb,var(--good,var(--accent)) 40%,transparent)}
 .alt-why{margin:0;font-size:var(--fs-s);line-height:1.4;color:var(--muted);text-wrap:pretty}
 .alt-why b{color:var(--fg);font-weight:600}
-.alt p{margin:0;font-size:var(--fs-s);color:var(--muted);text-wrap:pretty}
-.alt p b{color:var(--fg)}
+.alt-p p{margin:0;font-size:var(--fs-s);color:var(--muted);text-wrap:pretty}
+.alt-p p b{color:var(--fg)}
 .src li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-2);padding-block:5px}.src li b{font-weight:600;font-size:var(--fs-s)}.src li span{font-size:var(--fs-s);white-space:nowrap}
 .alt-ro summary{cursor:pointer;font-size:var(--fs-s);font-weight:600;color:var(--accent-text);padding:2px 0;min-height:44px}
 .alt-sl{display:grid;gap:2px;margin-top:8px}
@@ -672,6 +677,7 @@ details b{color:var(--accent-text)}
   font:700 var(--fs-xs)/1.2 var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--fg)}
 .pair-cols span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pair-list{display:grid;gap:var(--sp-3h)}
+#pair-b > .more-btn{display:flex;margin:var(--sp-3h) auto 0}
 .pair-g{display:grid;gap:var(--sp-1h)}
 .pair-gh{display:flex;justify-content:space-between;gap:var(--sp-2);font:600 var(--fs-xs)/1.2 var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding-bottom:2px}
 .pair-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 8px}
@@ -693,24 +699,31 @@ details b{color:var(--accent-text)}
 
 /* ——— occasioni ——— */
 .occ-list{display:grid;gap:var(--sp-3)}
-.occ{display:grid;grid-template-columns:56px 1fr;gap:var(--sp-3);align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--sp-4)}
-.occ-j svg.jersey{width:56px;height:auto;filter:drop-shadow(0 4px 4px var(--shadow))}
-.occ-b{display:grid;gap:var(--sp-2);min-width:0}
-.occ-h{display:flex;gap:6px 8px;align-items:center;flex-wrap:wrap}
-.occ-h b{font:800 var(--fs-h3)/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em}
-.occ-m{font-size:var(--fs-s);color:var(--muted);margin-top:-6px}
-.occ-k{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:flex-end;font-variant-numeric:tabular-nums}
-.occ-k > span{display:grid;line-height:1.1}
+.occ{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card)}
+.occ > summary{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:var(--sp-3);align-items:start;padding:10px var(--sp-3);font-weight:400;min-height:44px}
+.occ > summary::after{display:none}
+.occ-j svg.jersey{display:block;width:36px;height:auto;filter:drop-shadow(0 3px 3px var(--shadow))}
+.occ-b{display:grid;gap:2px;min-width:0;line-height:1.3}
+.occ-h{display:flex;gap:2px 8px;align-items:center;flex-wrap:wrap}
+.occ-h b{font:800 var(--fs-h3)/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.occ b{color:inherit}
+.occ-m,.occ-s{font-size:var(--fs-s);color:var(--muted)}
+.occ-m,.occ-r{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.occ-k{display:grid;justify-items:end;line-height:1;font-variant-numeric:tabular-nums}
 .occ-k b{font:800 var(--fn-m)/1 var(--display)}
-.occ-k small{font-size:var(--fs-xs);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.occ-k .up b,.occ-k .down b{color:inherit}
-.occ-k > .gd,.gd{display:flex;gap:var(--sp-1);flex-wrap:wrap;align-self:center}
+.occ-k b + small + b{font-size:var(--fn-s);margin-top:5px}
+.occ-k .up{color:var(--good)}.occ-k .down{color:var(--bad)}
+.occ-k small{font-size:var(--fs-xs);color:var(--muted)}
+.occ-d{display:grid;gap:var(--sp-2);margin:0 var(--sp-3);padding:10px 0 12px;border-top:1px solid var(--line);font-size:var(--fs-s);line-height:1.4}
+.occ-d p{margin:0}
+.occ-n{margin:0;padding-inline:2px}
+.gd{display:flex;gap:var(--sp-1);flex-wrap:wrap;align-self:center}
 .gd span{font:700 var(--fs-xs)/1 var(--body);padding:4px 6px;border-radius:var(--r-xs);background:var(--surface-2);color:var(--muted);letter-spacing:.03em}
-.occ-r{font-size:.95rem;line-height:1.4}
-.occ-s{font-size:var(--fs-s);color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
 
 /* ——— prezzi ——— */
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
+.pz-2{display:grid;gap:var(--sp-4);min-width:0}
+@media (max-width:767px){.pz-t:not(.all) .mid{display:none}.pz-t:not(.all) :is(td,th){padding-inline:5px}.pz-t:not(.all) :is(td,th):first-child{padding-left:0;min-width:0}}
 .chart text{font-family:var(--body);font-variant-numeric:tabular-nums}
 
 /* ——— infortuni ——— */
@@ -769,9 +782,15 @@ tr.more:not([hidden]) td{animation:fade var(--d-base) var(--e-out) backwards}
 
 /* ——— opzioni: confronto a colpo d'occhio ——— */
 .cmp-list{display:grid;gap:2px;margin-inline:-8px}
-.cmp-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"n name v" ". bar bar";gap:6px 10px;align-items:center;text-align:left;
+.cmp-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto 16px;grid-template-areas:"n name v x" ". bar bar bar";gap:6px 10px;align-items:center;text-align:left;
   border:0;background:none;cursor:pointer;border-radius:var(--r-l);padding:10px 8px;min-height:44px;touch-action:manipulation}
 .cmp-row .alt-n{grid-area:n;width:1.6rem;height:1.6rem}
+.cmp-x{grid-area:x;width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--d-base) var(--e-io)}
+.cmp-row[aria-expanded="true"] .cmp-x{transform:rotate(180deg)}
+.cmp-name small .pill{margin-left:6px}
+.alt-p{display:grid;gap:var(--sp-2h);margin:0 8px 8px;padding:4px 0 10px;border-bottom:1px solid var(--line);min-width:0}
+.alt-p[hidden]{display:none}
+.alt-p .alt-ro{border-top:0}.alt-p .alt-ro summary{min-height:44px}
 .cmp-row.rec .alt-n{background:var(--accent);color:var(--accent-ink)}
 .cmp-name{grid-area:name;display:grid;min-width:0;line-height:1.2}
 .cmp-name b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -790,18 +809,7 @@ tr.more:not([hidden]) td{animation:fade var(--d-base) var(--e-out) backwards}
 .cmp-scale{display:grid;grid-template-columns:28px 1fr;gap:var(--sp-2h);font-size:var(--fs-xs);color:var(--muted);font-variant-numeric:tabular-nums}
 .cmp-scale > span{grid-column:2;display:flex;justify-content:space-between}
 @media (hover:hover){.cmp-row:hover{background:var(--surface-2)}}
-.alt{position:relative;scroll-margin-top:16px}
-.alt::after{content:"";position:absolute;inset:-1px;border-radius:inherit;box-shadow:0 0 0 3px var(--accent);opacity:0;pointer-events:none}
-.alt-h b{min-width:0;text-wrap:balance}
-.alt .alt-h{flex-wrap:nowrap}
-/* testo grande: se la scheda è stretta rispetto al testo (meno di 17 volte la sua dimensione) il titolo va a capo.
-   A dimensione normale non succede mai (la scheda più stretta, a 360 px, è larga 18,4 volte il testo) */
-.alt{container:alt / inline-size}
-@container alt (max-width:17em){.alt .alt-h{flex-wrap:wrap}}
-.alt-d{margin-left:auto;align-self:center;white-space:nowrap;flex:none;font:700 var(--fs-s)/1 var(--body);font-variant-numeric:tabular-nums;padding:4px 8px;border-radius:var(--r-pill);background:var(--surface-2);color:var(--muted)}
-.alt-d.up{color:color-mix(in srgb,var(--good) 82%,var(--fg));background:color-mix(in srgb,var(--good) 13%,transparent)}   /* verso il testo: più scuro in chiaro, più chiaro in scuro */
-.alt-d.down{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
-.alt .mv{margin-top:0}
+.alt-p .mv{margin-top:0}
 .pc-l{display:grid;gap:var(--sp-1h);margin:0;font-size:var(--fs-s)}
 .pc-l div{display:grid;grid-template-columns:4.2em 1fr;gap:var(--sp-2);align-items:baseline}
 .pc-l dt{font:600 var(--fs-xs)/1.2 var(--body);text-transform:uppercase;letter-spacing:.08em}
@@ -817,7 +825,6 @@ tr.more:not([hidden]) td{animation:fade var(--d-base) var(--e-out) backwards}
 @media (max-width:699px){.jump{position:sticky;top:var(--mini-h);padding-top:8px;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}}
 .fsec{scroll-margin-top:calc(var(--mini-h) + 72px)}
 .msec{display:grid;gap:var(--sp-4);min-width:0;scroll-margin-top:calc(var(--mini-h) + 72px)}
-.alt{scroll-margin-top:calc(var(--stick-top) + 16px)!important}
 @media (min-width:700px){.msec{scroll-margin-top:calc(var(--stick-top) + 12px)}.jump{margin-inline:0;padding-inline:0}}
 .src-sum{display:flex;align-items:center;gap:var(--sp-2h);background:var(--surface-2);border-radius:var(--r-l);padding:10px 12px;font-size:var(--fs-s);color:var(--muted)}
 .src-sum b{font:800 1.5rem/1 var(--display);color:var(--fg)}
@@ -1118,15 +1125,13 @@ table td:first-child small,table td:first-child .muted{font-weight:400}
 /* ——— bordo luminoso: un riflesso fa UN giro del bordo (carta del capitano nella scheda, formazione consigliata).
    Anello ritagliato con la maschera (contenuto escluso); l'angolo è una variabile registrata che si interpola. ——— */
 @property --beam{syntax:"<angle>";inherits:false;initial-value:0deg}
-.cc::before,.alt.rec::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:2.5px;pointer-events:none;opacity:0;
+.cc::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:2.5px;pointer-events:none;opacity:0;
   background:conic-gradient(from var(--beam),transparent 0deg 250deg,color-mix(in srgb,var(--beam-c) 40%,transparent) 300deg,var(--beam-c) 345deg,transparent 360deg);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .cc{--beam-c:var(--cap)}
-.alt.rec{--beam-c:var(--accent)}
-.alt.rec::before{inset:-1px}
 /* dove la maschera composta non c'è: niente riflesso, il capitano ha un bordo fermo del colore della C */
-@supports not ((mask-composite:exclude) or (-webkit-mask-composite:xor)){.cc::before,.alt.rec::before{display:none}.cc.cap{outline:2px solid var(--cap);outline-offset:-2px}}
+@supports not ((mask-composite:exclude) or (-webkit-mask-composite:xor)){.cc::before{display:none}.cc.cap{outline:2px solid var(--cap);outline-offset:-2px}}
 
 /* ——— carta da collezione: bagliore che segue il dito o il puntatore (si muove solo con transform) ——— */
 .cc{--spot:color-mix(in srgb,var(--t2) 20%,transparent)}
@@ -1250,6 +1255,11 @@ table td:first-child small,table td:first-child .muted{font-weight:400}
   /* le viste di testo stanno a 880 px allineate a sinistra, sullo stesso asse di testata, ricerca e menu (prima erano
      centrate: a 1280 px partivano da x=200 mentre testata e menu da x=56) */
   .views > .view:not(#v-form){width:100%;max-width:880px;justify-self:start}
+  .views > .view:is(.wide,#v-prezzi):not(#v-form){max-width:none}   /* Mercato (con Squadra e Ruolo in colonna) e Prezzi (due grafici affiancati) usano tutta la larghezza */
+  .pz-2{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .chart svg{max-width:480px;margin-inline:auto}   /* disegnati per 320 px: più grandi avrebbero scritte più alte dei titoli */
+  .pz-t:not(.all) .old{display:none}
+  .pz-few{display:none}
   #v-form.dec{justify-self:start}
   #v-form.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:var(--sp-6);align-items:start}
   #v-form.cols > .fcol{display:grid;gap:var(--sp-4);min-width:0;align-content:start}
@@ -1262,7 +1272,6 @@ table td:first-child small,table td:first-child .muted{font-weight:400}
   table{font-size:1rem}
   th,td{padding:10px 12px}
   .scroll td:first-child{min-width:12em}
-  .mkt-t td:first-child{max-width:320px}
   .sheet{max-width:680px}
 }
 /* da 768 a 1023 px la colonna del campo è larga come un telefono (~350 px): carte e spazi come a 390 px */
@@ -1272,12 +1281,12 @@ table td:first-child small,table td:first-child .muted{font-weight:400}
   .row{gap:clamp(8px,2vw,28px)}
 }
 @media (min-width:1024px){
-  .alt-list,.occ-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .occ-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
   .seg button{grid-auto-flow:column;align-content:center;justify-content:center;gap:var(--sp-2)}
 }
 
 /* ——— grafici: titoli bilanciati, interruttore Grafico / Tabella (stessi numeri, ricordato per grafico) ——— */
-h1,h2,h3,.vh h2,.alt-h b,.occ-h b,.mkt-fh b,.tour h2,.shv-h b{text-wrap:balance}
+h1,h2,h3,.vh h2,.occ-h b,.mkt-fh b,.tour h2,.shv-h b{text-wrap:balance}
 /* note e righe di testo: niente parola o numero da solo sull'ultima riga ("14", "79%") */
 .note,.muted,.hint,.td-next,.todo .d,.thr,.subs li,.legend{text-wrap:pretty}
 .viz{display:grid;gap:var(--sp-2h);min-width:0}
@@ -1339,8 +1348,10 @@ h1,h2,h3,.vh h2,.alt-h b,.occ-h b,.mkt-fh b,.tour h2,.shv-h b{text-wrap:balance}
 .gm-x .on{color:var(--fg);font-weight:700}
 .gm-c.ghost i{background:transparent;border:1px dashed var(--c-base);border-bottom:0}
 .tr-c .gm-x{white-space:nowrap}
+.tr-h{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-2);margin-bottom:6px}
+.tr-h small{font-size:var(--fs-xs);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tr-h small::before{content:"";display:inline-block;width:18px;border-top:1.5px dashed currentColor;vertical-align:middle;margin-right:5px}
 .tr-m{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed var(--fg);opacity:.55;z-index:1;pointer-events:none}
-.tr-m b{position:absolute;right:0;bottom:3px;font:600 var(--fs-xs)/1 var(--body);color:var(--fg);background:var(--surface);padding:0 3px}
 .lv-how{border-top:0}.lv-how summary{font-size:var(--fs-s,.88rem)}
 @media (max-width:380px){.gm-w{gap:var(--sp-2)}.gm-h .lab{font-size:var(--fs-xs);letter-spacing:.04em}}
 /* mappa dei turni: giocatori × turni, celle di una sola tinta (chiaro = pochi punti attesi, scuro = tanti) */
@@ -1479,7 +1490,6 @@ h1,h2,h3,.vh h2,.alt-h b,.occ-h b,.mkt-fh b,.tour h2,.shv-h b{text-wrap:balance}
   details[open] .src-grid li,.play .src-grid li{animation:rise var(--d-base) var(--e-out) backwards;animation-delay:calc(80ms + var(--k,0) * 25ms)}
   .tab-in{animation:rise var(--d-base) var(--e-out) backwards}
   .tabs i{transition:transform var(--d-base) var(--e-io)}
-  .alt.flash::after{animation:flash var(--d-long) var(--e-out)}   /* parte quando lo scorrimento si ferma (JS) */
   .cmp-row,.jump a,.tabs button,.more-btn{transition:transform var(--d-fast) var(--e-out),background-color var(--d-fast),color var(--d-fast)}
   .kpi .delta.show{animation:delta var(--d-base) var(--e-out) both}
   .live-dot::after{animation:ping 1.6s var(--e-out) infinite}
@@ -1554,7 +1564,6 @@ h1,h2,h3,.vh h2,.alt-h b,.occ-h b,.mkt-fh b,.tour h2,.shv-h b{text-wrap:balance}
   .sheet.entering .cc{animation:rise var(--d-base) var(--e-out) 60ms backwards;--dx:0;--dy:8px}
   /* bordo luminoso: un giro solo (850 ms) all'apertura della scheda del capitano e quando la consigliata entra in vista */
   .cc.beam::before{animation:beam 850ms cubic-bezier(.45,.05,.35,1) 140ms both}
-  .alt-list.play .alt.rec::before{animation:beam 850ms cubic-bezier(.45,.05,.35,1) 180ms both}
   @keyframes beam{0%{--beam:0deg;opacity:0}12%{opacity:1}82%{opacity:1}100%{--beam:360deg;opacity:0}}
   /* bagliore della carta: compare e sparisce in 200 ms, la posizione la scrive il JS nel frame di animazione */
   .cc-sp{transition:opacity 200ms var(--e-out)}
@@ -1593,9 +1602,7 @@ h1,h2,h3,.vh h2,.alt-h b,.occ-h b,.mkt-fh b,.tour h2,.shv-h b{text-wrap:balance}
 /* la riga sotto il puntatore resta tinta (prima prendeva il grigio di .scroll tbody tr:hover e perdeva i colori) */
 @media (hover:hover){.scroll :is(.dvp,.cal4) tbody tr:hover td.v{background:color-mix(in srgb,var(--dc,transparent) calc(var(--dk,0%) + 6%),var(--surface))}}
 .dvp-vs{display:block;font-size:var(--fs-xs);color:var(--muted);font-weight:500;white-space:normal;max-width:7em;line-height:1.2;margin-top:2px}
-.dvp-f{justify-self:start;min-height:44px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--line-2);background:var(--surface);color:var(--fg);font-weight:600;font-size:var(--fs-s);cursor:pointer}
-.dvp-f[aria-pressed="true"]{background:var(--sel-bg);border-color:var(--sel-line);color:var(--sel-fg)}
-.dvp-f[aria-pressed="true"] .muted{color:inherit}
+.dvp-f button{font-size:var(--fs-s);padding:0 8px}
 /* calendario della rosa */
 .cal4{font-size:var(--fs-s)}
 .cal4 th,.cal4 td{padding:6px 3px;vertical-align:middle;text-align:center}
@@ -1627,8 +1634,6 @@ h1,h2,h3,.vh h2,.alt-h b,.occ-h b,.mkt-fh b,.tour h2,.shv-h b{text-wrap:balance}
 .o3-b svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
 /* La tua giornata, valore nel tempo, prezzo nella scheda */
 .yg > .lab{margin-bottom:-6px}
-.tv-l{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:var(--fs-s)}
-.tv-l li{display:grid;grid-template-columns:2.4em 1fr auto;gap:var(--sp-2);align-items:baseline}
 .ph{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .ph li{display:grid;justify-items:center;min-width:3.6em;padding:5px 8px;border:1px solid var(--line);border-radius:var(--r-s)}
 .ph li b{font:800 var(--fn-s)/1.1 var(--display)}
@@ -1819,8 +1824,8 @@ const ILL = {
     <path d="M10 78 H40" stroke-width="1.5" opacity=".6"/></svg>`
 };
 const MORE = 6;   // righe visibili nelle tabelle lunghe, il resto dietro "Mostra tutti"
-const moreRows = rows => rows.map((r, i) => i < MORE ? r : r.replace("<tr", '<tr class="more" hidden')).join("");
-const moreBtn = n => n > MORE ? `<button type="button" class="more-btn" data-more="${n}" aria-expanded="false">Mostra tutti (${n})</button>` : "";
+const moreRows = (rows, m = MORE) => rows.map((r, i) => i < m ? r : r.replace("<tr", '<tr class="more" hidden')).join("");
+const moreBtn = (n, m = MORE) => n > m ? `<button type="button" class="more-btn" data-more="${n}" aria-expanded="false">Mostra tutti (${n})</button>` : "";
 // mini-curva dentro un riquadro del tabellone: la serie in scala propria, l'ultimo punto acceso; si disegna da sinistra
 const kspark = v => {
   if (!v || v.length < 2) return "";
@@ -1829,16 +1834,16 @@ const kspark = v => {
   return `<span class="kspk" aria-hidden="true"><svg viewBox="0 0 100 26" preserveAspectRatio="none"><path pathLength="1" d="${d}"/></svg><i style="top:${(Y(v.at(-1)) / 26 * 100).toFixed(1)}%"></i></span>`;
 };
 const head = (title, meta = "") => `<div class="card-h"><h2>${title}</h2>${meta ? `<span class="meta">${meta}</span>` : ""}</div>`;
-// Schede che si possono chiudere (Turni, Sostituzioni): aperte di base, la scelta resta su questo telefono (pcc-fold)
+// Schede che si possono chiudere: Turni e Sostituzioni aperte di base, le tabelle da consultare (Partite che non contano,
+// Calendario) chiuse; la scelta resta su questo telefono (pcc-fold: 1 = chiusa, 0 = aperta)
 let FOLD = {};
 try { const o = JSON.parse(localStorage.getItem("pcc-fold") || "{}"); if (o && typeof o === "object") FOLD = o; } catch (e) { FOLD = {}; }
-const foldCard = (k, title, meta, body) => { const open = !FOLD[k];
+const foldCard = (k, title, meta, body, shut = false) => { const open = k in FOLD ? !FOLD[k] : !shut;
   return `<div class="card fold${open ? "" : " shut"}"><div class="card-h"><h2><button type="button" class="fold-b" data-fold="${k}" aria-expanded="${open}" aria-controls="fold-${k}">${title}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></h2>${meta ? `<span class="meta">${meta}</span>` : ""}</div><div class="fold-p" id="fold-${k}"${open ? "" : " hidden"}><div class="fold-in">${body}</div></div></div>`; };
-function setFold(b) {
+function setFold(b, keep = true) {
   const k = b.dataset.fold, open = b.getAttribute("aria-expanded") !== "true", box = b.closest(".fold");
   b.setAttribute("aria-expanded", open); box.classList.toggle("shut", !open);
-  if (open) delete FOLD[k]; else FOLD[k] = 1;
-  try { localStorage.setItem("pcc-fold", JSON.stringify(FOLD)); } catch (e) {}
+  if (keep) { FOLD[k] = open ? 0 : 1; try { localStorage.setItem("pcc-fold", JSON.stringify(FOLD)); } catch (e) {} }
   buzz(6);
   const p = document.getElementById("fold-" + k); if (!p) return;
   if (calm) { p.hidden = !open; return; }
@@ -2104,12 +2109,12 @@ function renderForm() {
     el.innerHTML = `<div class="fcol f-a">${todoCard(true)}</div>`;
     return;
   }
-  const fa = `${todayCard()}${todoCard()}${liveCard()}${lastDay()}`;
+  const fa = `${todayCard()}${todoCard()}${liveCard()}`;   // lo storico (La tua G…) sta in fondo: sul telefono il campo arriva prima
   el.classList.add("cols");
-  // da 768 px (due colonne) Punteggio realistico e Le 4 giornate vanno sotto il campo, dove la colonna sinistra restava vuota;
+  // da 768 px (due colonne) Punteggio realistico, Le 4 giornate e La tua giornata vanno sotto il campo, dove la colonna sinistra restava vuota;
   // sul telefono restano in fondo come sempre (stesso ordine per gli occhi e per il Tab)
   const wide = WIDE.matches;
-  el.innerHTML = `${fa ? `<div class="fcol f-a">${fa}</div>` : ""}<div class="fcol f-b"><div class="days" role="group" aria-label="Giornata">${days}</div>${toggle}${kpis}${pitch}${wide ? rng : ""}</div><div class="fcol f-c">${top}${mode === "mia" ? "" : changes}${cap}${turns}${excludedCard()}${calGrid()}${subs}${wide ? "" : rng}</div>`;
+  el.innerHTML = `${fa ? `<div class="fcol f-a">${fa}</div>` : ""}<div class="fcol f-b"><div class="days" role="group" aria-label="Giornata">${days}</div>${toggle}${kpis}${pitch}${wide ? rng + lastDay() : ""}</div><div class="fcol f-c">${top}${mode === "mia" ? "" : changes}${cap}${turns}${excludedCard()}${calGrid()}${subs}${wide ? "" : rng + lastDay()}</div>`;
   formJump(el, wide);
 }
 
@@ -2274,7 +2279,7 @@ function todayCard(frag) {
     const info = D.giocatori[nm] || {}, inj = info.infortunio, abs = info.assente;
     if (!((inj && !/available/i.test(inj.stato)) || (abs != null && abs < 1))) return null;
     const pr = abs != null ? abs : inj && /out/i.test(inj.stato) && !/question/i.test(inj.stato) ? 0 : .5;
-    return {nm, pr, st: inj ? inj.stato : "in dubbio", abs, rt: rientroTxt(info, true)};
+    return {nm, pr, st: inj ? injState(inj.stato) : "in dubbio", abs, rt: rientroTxt(info, true)};
   }).filter(Boolean);
   const c = g.capitano[0], cp = c && g.giocatori.find(p => p.id === c.id), capNowA = A && A.find(p => p.capitano);
   if (!frag && !started) return "";   // prima della giornata i numeri stanno dentro "Da fare ora"
@@ -2382,7 +2387,7 @@ function todoCard(dec) {
     const info = D.giocatori[n] || {};
     const inj = info.infortunio, abs = info.assente;
     if ((inj && !/available/i.test(inj.stato)) || (abs != null && abs < 1))
-      items.push(it("warn", `${esc(n)}: ${esc(inj ? inj.stato : "in dubbio")}${abs != null ? ` <span class="muted">(gioca al ${Math.round(abs * 100)}%)</span>` : ""}`,
+      items.push(it("warn", `${esc(n)}: ${esc(inj ? injState(inj.stato) : "in dubbio")}${abs != null ? ` <span class="muted">(gioca al ${Math.round(abs * 100)}%)</span>` : ""}`,
         `${inj ? esc(injPart(inj.motivo)) + " · " : ""}${rientroTxt(info) ? esc(rientroTxt(info)) + " · " : ""}${g.giocatori.some(p => p.nome === n) ? "nel piano" : "nella tua rosa"}`));
   });
   const sw = `<button type="button" class="dec-t" data-decide aria-pressed="${!!dec}"><span class="dec-k" aria-hidden="true"></span>Solo da decidere</button>`;
@@ -2460,9 +2465,9 @@ function trendCols(H, media) {
   const mx = Math.max(...H.map(r => r.punti), media || 0, 1), step = Math.max(1, Math.ceil(H.length / 7));
   const lastFin = H.map(r => r.stato !== "in corso").lastIndexOf(true);
   const cols = H.map((r, j) => `<span class="gm-c${j === lastFin ? " on" : ""}${r.stato === "in corso" ? " ghost" : ""}" style="--k:${j}" tabindex="0" data-tip="${esc(`G${r.giornata}: ${num(r.punti)} punti${r.posizione ? `, ${r.posizione.toLocaleString("it-IT")}°` : ""}${r.cambi ? `, ${r.cambi} cambi` : ""}${r.stato === "in corso" ? " (in corso)" : ""}`)}"><i style="bottom:0;height:${Math.max(r.punti / mx * 100, r.punti ? 1.5 : 0).toFixed(1)}%"></i></span>`).join("");
-  const lab = H.map((r, j) => `<span${j === lastFin ? ' class="on"' : ""}>${j === H.length - 1 || j === lastFin || (j % step === 0 && Math.min(H.length - 1, lastFin) - j >= step / 2) ? `G${r.giornata}` : ""}</span>`).join("");
+  const lab = H.map((r, j) => `<span${j === lastFin ? ' class="on"' : ""}>${j === lastFin || (j === H.length - 1 && (lastFin < 0 || j - lastFin >= Math.max(2, H.length / 12))) || (j % step === 0 && Math.min(H.length - 1, lastFin) - j >= step / 2) ? `G${r.giornata}` : ""}</span>`).join("");
   return `<div class="tr-c" role="img" aria-label="${esc(H.map(r => `G${r.giornata} ${num(r.punti)} punti`).join(", "))}">
-    <div class="gm-p" style="--n:${H.length};height:96px">${media != null ? `<span class="tr-m" style="bottom:${(media / mx * 100).toFixed(1)}%"><b>media ${num(media)}</b></span>` : ""}${cols}</div>
+    <div class="gm-p" style="--n:${H.length};height:96px">${media != null ? `<span class="tr-m" style="bottom:${(media / mx * 100).toFixed(1)}%"></span>` : ""}${cols}</div>
     <div class="gm-x" style="--n:${H.length}" aria-hidden="true">${lab}</div></div>`;
 }
 function lastDay() {
@@ -2489,7 +2494,7 @@ function lastDay() {
     <div class="kpis" style="--n:3"><div class="kpi"><b>${sq.position || cur.posizione ? `${(sq.position || cur.posizione).toLocaleString("it-IT")}°` : "–"}</b><span>classifica generale</span></div>
       <div class="kpi"><b>${num(sq.total_pts ?? cur.punti_totali ?? 0)}</b><span>punti totali</span></div>
       <div class="kpi"><b>${media != null ? num(media) : "–"}</b><span>media a giornata</span></div></div>
-    ${H.length > 1 ? `<div><div class="lab" style="margin-bottom:6px">Giornata per giornata</div>${trendCols(H, media)}
+    ${H.length > 1 ? `<div><div class="tr-h"><span class="lab">Giornata per giornata</span>${media != null ? `<small>media ${num(media)}</small>` : ""}</div>${trendCols(H, media)}
       <details><summary><span>Tutte le ${H.length} giornate</span></summary>${trend}</details></div>` : ""}
     ${u ? `<details><summary><span>Giocatori della G${u.numero}${live ? " (ultima finita)" : ""}</span></summary><div class="scroll"><table class="lastday"><thead><tr><th>Giocatore</th><th>Punti</th><th>Prezzo</th></tr></thead><tbody>${rows}</tbody></table></div></details>` : ""}
     <p class="note" style="margin:0">La posizione è quella generale letta dall'app${H.some(r => !r.posizione) ? "; per le giornate prima dello storico (dal 24/10) non c'è" : ""}. La media conta solo le giornate finite.</p></div>`;
@@ -2638,13 +2643,8 @@ function renderMod() {
     ["m-sched", "Schedine", paperBets()], ["m-conf", "Altre fonti", disagreements()], ["m-test", "Test", tests],
     ["m-guida", "Guida", `<div class="card">${head("Guida rapida", "3 schermate")}<p class="note">Squadra, Opzioni e Occasioni (con il Mercato) spiegati in breve, come al primo avvio.</p><button type="button" class="btn-o" data-tour style="justify-self:start">${ic("form")}Rivedi la guida</button></div>`]].filter(x => x[2]);
   if (!parts.some(x => x[0] === modSec)) modSec = parts[0][0];
-  const el = document.getElementById("v-mod"), F = D.fonti || [], fOk = F.filter(f => f.ok).length, r = D.registro;
-  const kp = [F.length ? [`${fOk}/${F.length}`, "fonti fresche", fOk === F.length] : null,
-    t ? [num(t.previsioni.mae_dopo, 2), "errore del test", false] : null,
-    [r && r.partite ? String(r.partite) : "0", "partite nel registro", false],
-    D.scambi ? [String(D.scambi.misura.cambiati), "cambiano squadra", false] : null].filter(Boolean);
+  const el = document.getElementById("v-mod");
   el.innerHTML = `${vhead("mod", "Modello", "Da dove vengono i numeri, quanto sbagliano e cosa è stato provato.")}
-    <div class="kpis board" style="--n:${kp.length}">${kp.map(([v, l, hi]) => `<div class="kpi${hi ? " hi" : ""}"><b>${esc(v)}</b><span>${l}</span></div>`).join("")}</div>
     <nav class="jump" aria-label="Sezioni del modello">${parts.map(([id, l]) => `<a href="#${id}" data-msec="${id}"${id === modSec ? ' aria-current="true"' : ""}>${l}</a>`).join("")}</nav>
     ${parts.map(([id, , h]) => `<div class="msec" id="${id}"${id === modSec ? "" : " hidden"}>${h}</div>`).join("")}`;
 }
@@ -2678,7 +2678,7 @@ function seasonCard() {
 // media a quel ruolo). Tabella ordinabile: G / A / C scelgono il ruolo (e le sue statistiche), un secondo tocco inverte.
 const DVP_ST = {G: [["AST", "AS", "assist"], ["FG3M", "3P", "triple"]], F: [["FG3M", "3P", "triple"]], C: [["DREB", "RD", "rimbalzi difensivi"], ["OREB", "RO", "rimbalzi offensivi"]]};
 const DVP_R = {G: "guardie", F: "ali", C: "centri"}, DVP_A = {G: "alle guardie", F: "alle ali", C: "ai centri"};
-let dvp = {role: "C", key: "C", dir: -1, opp: false};
+let dvp = {role: "C", key: "C", dir: -1, opp: true};   // opp: solo le avversarie della tua rosa (di base), se ce ne sono
 // Avversari della tua rosa nella prima giornata del piano: {squadra: [cognomi]} (righe dell'indice di ricerca)
 function rosaOpp() {
   const lab = D.piano.giornate[0]?.label, out = {}, names = new Set(rosaNames());
@@ -2700,24 +2700,24 @@ function defenseCard() {
   if (!d || !(d.squadre || []).length) return "";
   const r = dvp.role, st = DVP_ST[r];
   const val = s => dvp.key === "t" ? s.t : dvp.key === "n" ? s.n : dvp.key.includes(".") ? s[r]?.[dvp.key.split(".")[1]] : s[dvp.key]?.FP;
-  const OPP = rosaOpp(), lab0 = D.piano.giornate[0]?.label || "";
-  const L = [...d.squadre].filter(s => !dvp.opp || OPP[s.t]).sort((a, b) => dvp.key === "t" ? dvp.dir * -a.t.localeCompare(b.t) : ((val(a) ?? 1) - (val(b) ?? 1)) * dvp.dir || a.t.localeCompare(b.t));
+  const OPP = rosaOpp(), nOpp = Object.keys(OPP).length, only = dvp.opp && nOpp > 0, lab0 = D.piano.giornate[0]?.label || "";
+  const L = [...d.squadre].filter(s => !only || OPP[s.t]).sort((a, b) => dvp.key === "t" ? dvp.dir * -a.t.localeCompare(b.t) : ((val(a) ?? 1) - (val(b) ?? 1)) * dvp.dir || a.t.localeCompare(b.t));
   const desc = dvp.dir < 0 ? "descending" : "ascending";
   const th = (k, l, al, on) => `<th scope="col"${dvp.key === k ? ` aria-sort="${k === "t" ? (dvp.dir < 0 ? "ascending" : "descending") : desc}"` : ""}${on ? ' class="on"' : ""}><button type="button" class="dvp-s" data-dfs="${k}" aria-label="${al}">${l}<i aria-hidden="true">${(k === "t" ? -dvp.dir : dvp.dir) < 0 ? "▼" : "▲"}</i></button></th>`;
   const head2 = `<tr>${th("t", "Squadra", "Ordina per squadra")}${["G", "F", "C"].map(x => th(x, ROLE[x], `Punti concessi ${DVP_A[x]}${x === r ? "" : ": mostra le loro statistiche"}`, x === r)).join("")}
     ${st.map(([k, l, al]) => th(r + "." + k, l, `Ordina per ${al} concessi ${DVP_A[r]}`)).join("")}${th("n", "PG", "Ordina per partite giocate in stagione")}</tr>`;
-  const rows = L.map(s => `<tr><td><span class="tm-c" style="${teamVars(s.t)}">${esc(s.t)}</span>${dvp.opp && OPP[s.t] ? `<small class="dvp-vs">${OPP[s.t].map(esc).join(", ")}</small>` : ""}</td>${["G", "F", "C"].map(x => dvpCell(s[x]?.FP, x === r ? "on" : "")).join("")}${st.map(([k]) => dvpCell(s[r]?.[k], "st")).join("")}<td class="n">${s.n}</td></tr>`).join("");
+  const rows = L.map(s => `<tr><td><span class="tm-c" style="${teamVars(s.t)}">${esc(s.t)}</span>${only && OPP[s.t] ? `<small class="dvp-vs">${OPP[s.t].map(esc).join(", ")}</small>` : ""}</td>${["G", "F", "C"].map(x => dvpCell(s[x]?.FP, x === r ? "on" : "")).join("")}${st.map(([k]) => dvpCell(s[r]?.[k], "st")).join("")}<td class="n">${s.n}</td></tr>`).join("");
   const ns = d.squadre.map(s => s.n), lo = Math.min(...ns), hi = Math.max(...ns);
   const early = hi < 15 ? `<p class="note dvp-w">${ic("warn")}<span><b>A inizio stagione pesa ancora molto l'anno scorso.</b> Ogni squadra ha giocato ${lo === hi ? lo : `${lo}–${hi}`} ${hi === 1 ? "partita" : "partite"} del ${esc(d.stagione)}: il ${esc(d.precedente)} conta a ${d.peso_prec === 0.5 ? "metà" : num(d.peso_prec, 2)} peso e il fattore si avvicina alla media come se ci fossero altre ${d.k} partite neutre.</span></p>` : "";
-  const top = L.length ? L.filter(s => s[r]).sort((a, b) => b[r].FP - a[r].FP)[0] : null;
-  return `<div class="card">${head("Difese contro ruolo", `${d.squadre.length} squadre`)}
-    <p class="note" style="margin:0">Quanto ogni difesa concede in punti Dunkest a guardie, ali e centri rispetto alla media della lega per quel ruolo: è il fattore che il modello usa per la partita. +10% = concede il 10% in più${top ? ` (${DVP_A[r]} oggi concede di più ${esc(top.t)}, ${sign((top[r].FP - 1) * 100, 0)}%)` : ""}.</p>
+  const top = L.length ? d.squadre.filter(s => s[r]).sort((a, b) => b[r].FP - a[r].FP)[0] : null;
+  return `<div class="card">${head("Difese contro ruolo", only ? `${L.length} squadre su ${d.squadre.length}` : `${d.squadre.length} squadre`)}
     ${early}
-    ${Object.keys(OPP).length ? `<button type="button" class="dvp-f" data-dfopp aria-pressed="${dvp.opp}">Solo avversarie della mia rosa in ${esc(lab0)} <span class="muted">· ${Object.keys(OPP).length}</span></button>` : ""}
+    ${nOpp ? `<div class="mkt-seg dvp-f" role="group" aria-label="Squadre mostrate"><button type="button" data-dfopp="1" aria-pressed="${only}" aria-label="Solo avversarie della mia rosa in ${esc(lab0)}, ${nOpp}">Mie avversarie ${esc(lab0)} · ${nOpp}</button><button type="button" data-dfopp="0" aria-pressed="${!only}">Tutte · ${d.squadre.length}</button></div>` : ""}
     <div class="scroll"><table class="dvp"><caption class="sr">Difesa contro ruolo: scarto dalla media dei punti Dunkest concessi a guardie, ali e centri; statistiche concesse ${DVP_A[r]}; partite giocate nel ${esc(d.stagione)}</caption>
       <thead>${head2}</thead><tbody>${rows}</tbody></table></div>
     <p class="legend"><span><i class="dv-pos"></i>Concede di più (meglio per chi la affronta)</span><span><i class="dv-neg"></i>Concede di meno</span><span>PG = partite ${esc(d.stagione)}</span></p>
-    <p class="note" style="margin:0">Tocca G, A o C per ordinare per quel ruolo e vedere le sue statistiche (${r === "G" ? "AS assist e 3P triple" : r === "F" ? "3P triple" : "RD rimbalzi difensivi e RO offensivi"} concessi al minuto); un secondo tocco inverte l'ordine. Si ricalcola a ogni aggiornamento.</p></div>`;
+    <details><summary><span>Come si legge</span></summary><p class="note">Quanto ogni difesa concede in punti Dunkest a guardie, ali e centri rispetto alla media della lega per quel ruolo: è il fattore che il modello usa per la partita. +10% = concede il 10% in più${top ? ` (${DVP_A[r]} oggi concede di più ${esc(top.t)}, ${sign((top[r].FP - 1) * 100, 0)}%)` : ""}.</p>
+    <p class="note">Tocca G, A o C per ordinare per quel ruolo e vedere le sue statistiche (${r === "G" ? "AS assist e 3P triple" : r === "F" ? "3P triple" : "RD rimbalzi difensivi e RO offensivi"} concessi al minuto); un secondo tocco inverte l'ordine. Si ricalcola a ogni aggiornamento.</p></details></div>`;
 }
 function dvpRedraw(sel) {
   const box = document.getElementById("m-dif"); if (!box) return;
@@ -2756,7 +2756,7 @@ function calGrid() {
     <tbody>${R.map(c => `<tr><th scope="row"><span class="nm">${esc(surname(c.nome))}</span><small class="muted">${ROLE[c.ruolo] || c.ruolo} · ${esc(c.squadra)}</small></th>${G.map(l => cell(c, l)).join("")}</tr>`).join("")}</tbody></table></div>`;
   return foldCard("cal4", "Calendario della rosa", `${G[0]}–${G.at(-1)}`, `${tab}
     <p class="legend"><span><i class="dv-pos"></i>Avversario che concede di più al ruolo</span><span><i class="dv-neg"></i>Concede di meno</span><span>@ = in trasferta · RIP = riposo</span></p>
-    <p class="note" style="margin:0">Punti attesi della tua rosa di oggi (senza cambi) giornata per giornata; il colore viene da Modello › Difese. Riposo: prende la media, niente capitano, 50% in panchina.</p>`);
+    <p class="note" style="margin:0">Punti attesi della tua rosa di oggi (senza cambi) giornata per giornata; il colore viene da Modello › Difese. Riposo: prende la media, niente capitano, 50% in panchina.</p>`, true);
 }
 
 // Rientro da un'assenza con una data (notizia o tipo di infortunio): "fuori fino al GG/MM (fonte)" o "rientro previsto
@@ -2784,7 +2784,7 @@ function plainNote(t) {
     .replace(/-(\d+)% punti al minuto con /g, "rende il $1% in meno con ")
     .replace(/,?\s*ritmo alto \(totale ~(\d+)\)/g, " · partita veloce (~$1 punti in tutto)")
     .replace(/,?\s*ritmo basso \(totale ~(\d+)\)/g, " · partita lenta (~$1 punti in tutto)")
-    .replace(/,?\s*partita a senso unico \(margine atteso \+?(\d+)\)/g, " · partita squilibrata (scarto atteso $1 punti)")
+    .replace(/,?\s*partita a senso unico \(margine atteso [+-]?(\d+)\)/g, " · partita squilibrata (scarto atteso $1 punti)")
     .replace(/^[,·\s]+|[,·\s]+$/g, "");
 }
 function excludedCard() {
@@ -2806,7 +2806,7 @@ function excludedCard() {
     ${M.length ? `<ul class="ex-l">${M.map(row).join("")}</ul>` : `<p class="muted" style="margin:0;font-size:var(--fs-s)">Nessuna riguarda la tua rosa.</p>`}
     ${O.length ? `<details><summary><span>${M.length ? "Altre" : "Le"} ${O.length} ${O.length === 1 ? "partita" : "partite"}</span></summary><ul class="ex-l">${O.map(row).join("")}</ul></details>` : ""}</div>`; };
   return foldCard("escl", "Partite che non contano", nR ? `${nR} della tua rosa` : `${E.reduce((s, x) => s + x.partite.length, 0)} partite`,
-    `${common ? `<p class="muted" style="margin:0;font-size:var(--fs-s)">Dove non è scritto altro: ${esc(common)}. In arancio i giocatori della tua rosa.</p>` : ""}${E.map(grp).join("")}<p class="note" style="margin:0">Partite NBA vere giocate nei giorni della giornata che per Dunkest non contano lì: chi gioca solo quelle non prende punti in quella giornata (o prende la media, se la sua squadra è a riposo).</p>`);
+    `${common ? `<p class="muted" style="margin:0;font-size:var(--fs-s)">Dove non è scritto altro: ${esc(common)}. In arancio i giocatori della tua rosa.</p>` : ""}${E.map(grp).join("")}<p class="note" style="margin:0">Partite NBA vere giocate nei giorni della giornata che per Dunkest non contano lì: chi gioca solo quelle non prende punti in quella giornata (o prende la media, se la sua squadra è a riposo).</p>`, true);
 }
 
 // Cambi di rosa consigliati per la giornata (la formazione la decidi tu turno per turno)
@@ -2840,7 +2840,8 @@ function teamValueCard() {
   const H = (D.storico || []).filter(r => r.totale != null);
   if (!H.length) return "";
   const W = 320, Hh = 150, pl = 34, pr = 14, top = 28, base = Hh - 24;
-  const vals = H.map(r => r.totale), mn = Math.min(...vals) - .6, mx = Math.max(...vals) + .6;
+  const vals = H.map(r => r.totale), up0 = H.length > 1 && vals[1] > vals[0], mx = Math.max(...vals) + .6,
+    mn = Math.min(...vals) - (up0 ? Math.max(.6, (Math.max(...vals) - Math.min(...vals)) * .28) : .6);   // se si parte in salita il primo valore sta sotto il punto: serve spazio sopra l'asse
   const X = i => H.length === 1 ? (pl + W - pr) / 2 : pl + 18 + i * (W - pl - pr - 36) / (H.length - 1), Y = v => base - (v - mn) / (mx - mn) * (base - top);
   const pts = vals.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
   // con tante giornate le etichette si sovrappongono: valore solo su prima, ultima e massimo; asse ogni 2-5 giornate
@@ -2851,18 +2852,20 @@ function teamValueCard() {
   const svg = `<div class="chart"><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Valore della squadra per giornata: ${H.map(r => `G${r.giornata} ${num(r.totale)} crediti`).join(", ")}">${grid}
     ${H.length > 1 ? `<polyline points="${pts}" fill="none" stroke="var(--c-hi)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` : ""}
     ${H.map((r, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(r.totale).toFixed(1)}" r="${i === H.length - 1 ? 5 : 4}" fill="${i === H.length - 1 ? "var(--c-hi)" : "var(--surface)"}" stroke="${i === H.length - 1 ? "var(--surface)" : "var(--c-hi)"}" stroke-width="2"/>
-      ${tvLab.has(i) ? `<text x="${(X(i) + (i === 0 ? 6 : 0)).toFixed(1)}" y="${(i === 0 ? Y(r.totale) + 16 : Y(r.totale) - 10).toFixed(1)}" text-anchor="${i === 0 ? "start" : i === H.length - 1 ? "end" : "middle"}" font-size="12" font-weight="700" fill="var(--fg)">${num(r.totale)}</text>` : ""}
+      ${tvLab.has(i) ? `<text x="${(X(i) - (i === 0 && H.length > 1 ? 6 : 0)).toFixed(1)}" y="${(i === 0 && up0 ? Y(r.totale) + 16 : Y(r.totale) - 10).toFixed(1)}" text-anchor="${H.length === 1 ? "middle" : i === 0 ? "start" : i === H.length - 1 ? "end" : "middle"}" font-size="12" font-weight="700" fill="var(--fg)" stroke="var(--surface)" stroke-width="3" paint-order="stroke">${num(r.totale)}</text>` : ""}
       ${(i === H.length - 1 || (i % tvStep === 0 && H.length - 1 - i >= tvStep / 2)) ? `<text x="${X(i).toFixed(1)}" y="${Hh - 6}" text-anchor="middle" font-size="11" fill="${i === H.length - 1 ? "var(--fg)" : "var(--muted)"}"${i === H.length - 1 ? ' font-weight="700"' : ""}>G${r.giornata}</text>` : ""}
-      <circle class="hit" data-tip="G${r.giornata}: ${num(r.totale)} crediti" tabindex="0" cx="${X(i).toFixed(1)}" cy="${Y(r.totale).toFixed(1)}" r="9" fill="transparent"/>`).join("")}</svg></div>
-    <ul class="tv-l">${H.map(r => `<li><b>G${r.giornata}</b><span>rosa ${r.valore_rosa != null ? num(r.valore_rosa) : "–"} + banca ${r.banca != null ? num(r.banca) : "–"}</span><span class="${r.plusvalenza > 0 ? "up" : r.plusvalenza < 0 ? "down" : "muted"}">${r.plusvalenza != null ? `plus ${sign(r.plusvalenza)}` : r.stato === "in corso" ? "plus a fine giornata" : "plus –"}</span></li>`).join("")}</ul>`;
+      <circle class="hit" data-tip="G${r.giornata}: ${num(r.totale)} crediti" tabindex="0" cx="${X(i).toFixed(1)}" cy="${Y(r.totale).toFixed(1)}" r="9" fill="transparent"/>`).join("")}</svg></div>`;
   const table = vtab("Valore della squadra per giornata", ["Giornata", "Rosa", "Banca", "Totale", "Plusvalenza"],
     H.map(r => [`G${r.giornata}${r.stato === "in corso" ? " (in corso)" : ""}`, r.valore_rosa != null ? num(r.valore_rosa) : "–", r.banca != null ? num(r.banca) : "–", num(r.totale), r.plusvalenza != null ? sign(r.plusvalenza) : "–"]));
   return `<div class="card">${head("Valore della squadra nel tempo", "rosa + banca, crediti")}${viz("tv", "Valore della squadra nel tempo", svg, table)}
     <p class="note" style="margin:0">Ogni punto è la rosa che avevi in quella giornata ai prezzi di quella giornata (fotografie data/prezzi), più i crediti in banca. La plusvalenza di una giornata entra nei prezzi della giornata dopo.</p></div>`;
 }
 
+// Prezzi della rosa: di base le ultime giornate (4 sul telefono, 12 da computer), tutte dietro un tocco
+let pzAll = false;
+const pzTxt = n => pzAll ? "Solo le ultime giornate" : `Tutte le giornate (${n})`;
 function renderPrezzi() {
-  const snaps = D.fotografie;
+  const snaps = D.fotografie, old = i => i < snaps.length - 12 ? "old mid" : i < snaps.length - 4 ? "mid" : "";
   const rows = priceRows(D.rosa);
   const tot = snaps.map((_, i) => rows.reduce((s, r) => s + (r.vals[i] ?? 0), 0));
   let chart = `<div class="empty"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 34h30"/><path d="M7 26l8-7 7 5 11-12" stroke-dasharray="3 4"/></svg><b>Una sola fotografia: ${esc(snaps[0] || "G1")}</b>Le variazioni reali arrivano quando l'app aggiorna i prezzi dopo la prima giornata giocata.</div>`;
@@ -2894,18 +2897,18 @@ function renderPrezzi() {
     <div class="kpis board"><div class="kpi hi"><b>${num(tot.at(-1))}</b><span>valore rosa</span></div>
       <div class="kpi"><b>${snaps.length > 1 ? sign(tot.at(-1) - tot[0]) : "–"}</b><span>dalla ${esc(snaps[0] || "G1")}</span>${kspark(tot)}</div>
       <div class="kpi"><b>${snaps.length}</b><span>${snaps.length === 1 ? "fotografia" : "fotografie"}</span></div><div class="kpi"><b>${esc(snaps.at(-1) || "–")}</b><span>ultima</span></div></div>
-    ${teamValueCard()}
-    <div class="card">${head("La rosa di oggi nelle fotografie", "crediti")}${chart}</div>
-    <div class="card">${head("Prezzi della rosa", `${rows.length} giocatori`)}<div class="scroll"><table class="pz-t"><thead><tr><th>Giocatore</th>${snaps.map(s => `<th>${esc(s)}</th>`).join("")}<th>Var.</th></tr></thead>
-      <tbody>${rows.sort((a, b) => (b.d ?? 0) - (a.d ?? 0) || (b.vals.at(-1) ?? 0) - (a.vals.at(-1) ?? 0)).map(r => `<tr><td>${esc(r.n)}</td>${r.vals.map((v, i) => `<td${i === r.vals.length - 1 ? ' class="cur"' : ""}>${v == null ? "–" : cr(v)}</td>`).join("")}
-      <td class="${r.d > 0 ? "up" : r.d < 0 ? "down" : ""}">${r.d == null || snaps.length < 2 ? "–" : sign(r.d)}</td></tr>`).join("")}</tbody></table></div></div>
+    <div class="pz-2">${teamValueCard()}<div class="card">${head("La rosa di oggi nelle fotografie", "crediti")}${chart}</div></div>
+    <div class="card">${head("Prezzi della rosa", snaps.length > 1 ? `Var. dalla ${esc(snaps[0])}` : `${rows.length} giocatori`)}<div class="scroll"><table class="pz-t${pzAll ? " all" : ""}" id="pz-t"><thead><tr><th>Giocatore</th>${snaps.map((s, i) => `<th class="${old(i)}">${esc(s)}</th>`).join("")}<th>Var.</th></tr></thead>
+      <tbody>${rows.sort((a, b) => (b.d ?? 0) - (a.d ?? 0) || (b.vals.at(-1) ?? 0) - (a.vals.at(-1) ?? 0)).map(r => `<tr><td>${esc(r.n)}</td>${r.vals.map((v, i) => `<td class="${i === r.vals.length - 1 ? "cur" : old(i)}">${v == null ? "–" : cr(v)}</td>`).join("")}
+      <td class="${r.d > 0 ? "up" : r.d < 0 ? "down" : ""}">${r.d == null || snaps.length < 2 ? "–" : sign(r.d)}</td></tr>`).join("")}</tbody></table></div>
+      ${snaps.length > 4 ? `<button type="button" class="more-btn${snaps.length > 12 ? "" : " pz-few"}" data-pzall aria-expanded="${pzAll}" aria-controls="pz-t">${pzTxt(snaps.length)}</button>` : ""}</div>
     <div class="card">${head("Taratura plusvalenze")}${calib}</div>`;
 }
 
 // Opzioni: formazioni alternative per il prossimo turno, da confrontare.
 // In testa un confronto a colpo d'occhio: differenza di punti attesi rispetto alla consigliata, in scala, con la
-// fascia di rumore (±1,5 punti) in grigio; tocca una riga per andare alla sua scheda.
-const ALT_NOISE = 1.5;
+// fascia di rumore (±1,5 punti) in grigio; ogni riga si apre lì con idea, cambi, pro e contro e rosa completa.
+const ALT_NOISE = 1.5, altOpen = {};   // righe aperte o chiuse a mano in questa visita (di base solo la consigliata)
 const itNum = t => esc(t).replace(/(^|[^\d.])-(?=\d)/g, "$1−").replace(/(\d)\.(\d{1,2})(?!\d)/g, "$1,$2");   // testi del piano: virgola decimale e segno meno tipografico
 function renderAlt() {
   const A = D.alternative, el = document.getElementById("v-alt");
@@ -2917,30 +2920,26 @@ function renderAlt() {
   const span = Math.ceil(Math.max(ALT_NOISE * 2, ...O.map(o => Math.abs(dl(o)))));
   const pos = v => (50 + v / span * 48).toFixed(1);
   const cls = d => d > ALT_NOISE ? "up" : d < -ALT_NOISE ? "down" : "";
-  const tag = o => o.tag === "consigliata" ? '<span class="pill mine-tag">consigliata</span>' : o.tag === "scartata" ? '<span class="pill out">sconsigliata</span>' : o.tag === "prudente" ? '<span class="pill q">piano B</span>' : o.tag === "cauta" ? '<span class="pill q">meno cambi</span>' : o.tag === "riserva" ? '<span class="pill q">riserva</span>' : "";
+  const tag = o => o.tag === "scartata" ? '<span class="pill out">sconsigliata</span>' : o.tag === "prudente" ? '<span class="pill q">piano B</span>' : o.tag === "cauta" ? '<span class="pill q">meno cambi</span>' : o.tag === "riserva" ? '<span class="pill q">riserva</span>' : "";
   const cambi = n => `${n} ${n === 1 ? "cambio" : "cambi"}`;
   const gl = String(A.giornata || "").split(" ")[0] || "giornata", nG = D.piano.giornate.length;
-  const rows = O.map((o, k) => {
-    const d = dl(o), isRec = o === rec, bar = isRec ? `<em style="left:50%"></em>`
-      : `<i class="${Math.abs(d) <= ALT_NOISE ? "z" : d > 0 ? "p" : "n"}" style="left:${pos(Math.min(0, d))}%;right:${(100 - pos(Math.max(0, d))).toFixed(1)}%;transform-origin:${d >= 0 ? "left" : "right"}"></i>`;
-    return `<button type="button" class="cmp-row${isRec ? " rec" : ""}" data-alt="${o.id}" style="--k:${k}" aria-label="${esc(o.nome)}: ${num(o.punti)} punti attesi${isRec ? ", riferimento" : `, ${sign(d)} sulla consigliata`}, ${cambi(o.fuori.length)}. Vai alla scheda">
-      <span class="alt-n">${o.id}</span>
-      <span class="cmp-name"><b>${esc(o.nome)}</b><small>${cambi(o.fuori.length)}${o.prezzi != null ? ` · ${sign(o.prezzi, 2)} cr` : ""}</small></span>
-      <span class="cmp-v"><b>${num(o.punti)}</b><small class="${isRec ? "" : cls(d)}">${isRec ? "riferimento" : sign(d)}</small></span>
-      <span class="cmp-bar" aria-hidden="true"><span class="cmp-noise" style="left:${pos(-ALT_NOISE)}%;right:${(100 - pos(ALT_NOISE)).toFixed(1)}%"></span><span class="cmp-zero"></span>${bar}</span></button>`;
-  }).join("");
-  const cards = O.map((o, k) => {
-    const d = dl(o), isRec = o === rec;
-    return `<article class="alt${isRec ? " rec" : ""}" id="alt-${o.id}" style="--k:${k}">
-    <div class="alt-h"><span class="alt-n">${o.id}</span><b>${esc(o.nome)}</b>${tag(o)}${isRec ? "" : `<span class="alt-d ${cls(d)}" title="Rispetto alla consigliata">${sign(d)} pt</span>`}</div>
-    <div class="alt-k"><span><b>${num(o.punti)}</b><small>punti attesi</small></span>${o.prezzi != null ? `<span class="${o.prezzi > 0 ? "up" : "down"}"><b>${sign(o.prezzi, 2)}</b><small>cr attesi</small></span>` : ""}<span><b>${o.fuori.length}</b><small>cambi</small></span>${o.tag === "riserva" && o.cambi_in_piu ? `<span><b>${sign(o.cambi_in_piu, 0)}</b><small>cambi in più</small></span>` : ""}</div>
+  const detail = o => `
     <p>${itNum(o.idea)} Capitano: <b>${esc(o.capitano)}</b>.</p>
+    ${o.tag === "riserva" && o.cambi_in_piu ? `<p>Cambi in più: <b>${sign(o.cambi_in_piu, 0)}</b>.</p>` : ""}
     ${o.tag === "riserva" ? `<p class="alt-rs">Al posto di <b>${esc(surname(o.riserva_di))}</b>: ${o.al_posto.length ? o.al_posto.map(n => `<b>${esc(surname(n))}</b>`).join(", ") : "nessuno"}${o.esce_dalla_consigliata.length > 1 ? ` <span>(rispetto alla consigliata escono ${o.esce_dalla_consigliata.map(n => esc(surname(n))).join(", ")})</span>` : ""}.</p>` : ""}
     ${o.fuori.length ? `<div class="mv" aria-label="Cambi"><span class="lab">Fuori</span><div class="chips">${o.fuori.map((n, j) => `<span class="chip o" style="--k:${j}">${esc(surname(n))}</span>`).join("")}</div>
       <span class="lab">Dentro</span><div class="chips">${o.dentro.map((n, j) => `<span class="chip i" style="--k:${j + o.fuori.length}">${esc(surname(n))}</span>`).join("")}</div></div>` : ""}
     ${o.pro || o.contro ? `<dl class="pc-l">${o.pro ? `<div><dt class="up">Pro</dt><dd>${itNum(o.pro)}</dd></div>` : ""}${o.contro ? `<div><dt class="down">Contro</dt><dd>${itNum(o.contro)}</dd></div>` : ""}</dl>` : ""}
-    ${o.rosa ? `<details class="alt-ro"><summary>Rosa completa</summary>${["titolare", "sesto uomo", "panchina", "coach"].map(sl => { const L = o.rosa.filter(g => g.slot === sl); return L.length ? `<div class="alt-sl"><small>${sl === "titolare" ? "Quintetto" : sl === "sesto uomo" ? "Sesto uomo" : sl === "panchina" ? "Panchina" : "Coach"}</small>${L.map(g => { const nw = o.fuori.length && o.dentro.includes(g.nome); return `<span class="${nw ? "new" : ""}">${esc(g.ruolo)} ${esc(surname(g.nome))}${nw ? `<span class="sr">, entra</span>` : ""} <i>${esc(g.squadra)} · ${cr(g.crediti)}</i></span>`; }).join("")}</div>` : ""; }).join("")}</details>` : ""}
-    </article>`;
+    ${o.rosa ? `<details class="alt-ro"><summary>Rosa completa</summary>${["titolare", "sesto uomo", "panchina", "coach"].map(sl => { const L = o.rosa.filter(g => g.slot === sl); return L.length ? `<div class="alt-sl"><small>${sl === "titolare" ? "Quintetto" : sl === "sesto uomo" ? "Sesto uomo" : sl === "panchina" ? "Panchina" : "Coach"}</small>${L.map(g => { const nw = o.fuori.length && o.dentro.includes(g.nome); return `<span class="${nw ? "new" : ""}">${esc(g.ruolo)} ${esc(surname(g.nome))}${nw ? `<span class="sr">, entra</span>` : ""} <i>${esc(g.squadra)} · ${cr(g.crediti)}</i></span>`; }).join("")}</div>` : ""; }).join("")}</details>` : ""}`;
+  const rows = O.map((o, k) => {
+    const op = altOpen[o.id] ?? o === rec, d = dl(o), isRec = o === rec, bar = isRec ? `<em style="left:50%"></em>`
+      : `<i class="${Math.abs(d) <= ALT_NOISE ? "z" : d > 0 ? "p" : "n"}" style="left:${pos(Math.min(0, d))}%;right:${(100 - pos(Math.max(0, d))).toFixed(1)}%;transform-origin:${d >= 0 ? "left" : "right"}"></i>`;
+    return `<button type="button" class="cmp-row${isRec ? " rec" : ""}" data-alt="${o.id}" aria-expanded="${op}" aria-controls="alt-${o.id}" style="--k:${k}" aria-label="${esc(o.nome)}: ${num(o.punti)} punti attesi${isRec ? ", riferimento" : `, ${sign(d)} sulla consigliata`}, ${cambi(o.fuori.length)}. Dettagli">
+      <span class="alt-n">${o.id}</span>
+      <span class="cmp-name"><b>${esc(o.nome)}</b><small>${cambi(o.fuori.length)}${o.prezzi != null ? ` · ${sign(o.prezzi, 2)} cr` : ""}${tag(o)}</small></span>
+      <span class="cmp-v"><b>${num(o.punti)}</b><small class="${isRec ? "" : cls(d)}">${isRec ? "riferimento" : sign(d)}</small></span>
+      <span class="cmp-bar" aria-hidden="true"><span class="cmp-noise" style="left:${pos(-ALT_NOISE)}%;right:${(100 - pos(ALT_NOISE)).toFixed(1)}%"></span><span class="cmp-zero"></span>${bar}</span><svg class="cmp-x" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+      <div class="alt-p" id="alt-${o.id}"${op ? "" : " hidden"}>${detail(o)}</div>`;
   }).join("");
   const pair = O.length > 1 && O.filter(o => o.rosa && o.rosa.length).length > 1 ? `<div class="card pair">${head("Confronto a due colonne", "per slot e ruolo")}
       <div class="pair-pick"><label><span class="lab">Colonna A</span><select id="pa">${O.filter(o => o.rosa).map(o => `<option value="${o.id}">${o.id} · ${esc(o.nome)}</option>`).join("")}</select></label>
@@ -2956,11 +2955,10 @@ function renderAlt() {
       ${viz("alt", "Formazioni alternative", `<div class="cmp-list">${rows}</div>
       <div class="cmp-scale" aria-hidden="true"><span><span>−${span}</span><span>consigliata</span><span>+${span}</span></span></div>
       <p class="legend"><span><i style="background:var(--pos);border-color:var(--pos)"></i>più punti nella ${esc(gl)}</span><span><i class="neg-l"></i>meno punti</span><span><i style="background:var(--c-zero);border-color:var(--c-zero)"></i>dentro il rumore</span><span><i style="background:var(--noise);border-color:transparent"></i>±${num(ALT_NOISE)} punti: differenza di rumore</span></p>`, cmpTable)}
-      <p class="note">${esc(A.nota)}</p>
+      <details><summary><span>Come sono calcolate</span></summary><p class="note">${esc(A.nota)}</p></details>
       ${age > 2 ? `<p class="note" style="color:var(--warn-text)">Calcolate il ${esc(A.calcolato.split("-").reverse().join("/"))}: potrebbero non essere più aggiornate.</p>` : ""}</div>
-    ${provaPiani()}
     ${pair}
-    <div class="alt-list">${cards}</div>`;
+    ${provaPiani()}`;
   if (pair) drawPair();
 }
 
@@ -2970,17 +2968,17 @@ function provaPiani() {
   const S = D.storico_piani;
   if (!S || !S.giornate || !S.giornate.length) return "";
   const c = v => v > 0 ? "up" : v < 0 ? "down" : "";
-  const rows = S.giornate.slice().reverse().map(r => `<tr><td>${esc(r.giornata)}</td><td>${r.cambi}</td><td class="${c(r.promesso)}">${sign(r.promesso)}</td><td class="${c(r.reale)}">${sign(r.reale)}</td></tr>`).join("");
+  const rows = S.giornate.slice().reverse().map(r => `<tr><td>${esc(r.giornata)}</td><td>${r.cambi}</td><td class="${c(r.promesso)}">${sign(r.promesso)}</td><td class="${c(r.reale)}">${sign(r.reale)}</td></tr>`);
   const peggio = S.reale < S.promesso;
   return `<div class="card">${head("I consigli alla prova", `${S.n} giornate finite`)}
       <p class="alt-why"><b>La consigliata prometteva ${sign(S.promesso)} punti su “Non toccare nulla”; con i punti veri ha fatto ${sign(S.reale)}.</b> È andata meglio di “Non toccare” in ${S.meglio} ${S.meglio === 1 ? "giornata" : "giornate"} su ${S.n}.${peggio ? " Un cambio consigliato vale la pena solo se il vantaggio atteso è ben sopra il malus di 5 punti: i giocatori che il piano compra tendono a rendere meno del previsto, quelli che vende di più." : ""}</p>
-      <div class="scroll"><table class="lastday"><caption class="sr">Consigliata contro Non toccare nulla, per giornata</caption><thead><tr><th scope="col">Giornata</th><th scope="col">Cambi</th><th scope="col">Promesso</th><th scope="col">Reale</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="scroll"><table class="lastday"><caption class="sr">Consigliata contro Non toccare nulla, per giornata</caption><thead><tr><th scope="col">Giornata</th><th scope="col">Cambi</th><th scope="col">Promesso</th><th scope="col">Reale</th></tr></thead><tbody>${moreRows(rows, 3)}</tbody></table></div>${moreBtn(rows.length, 3)}
       <p class="note">${esc(S.nota)}</p></div>`;
 }
 
 // Confronto a due colonne: per ogni slot (quintetto, sesto uomo, panchina, coach) chi c'è nell'opzione A e chi nella B.
 // Stesso giocatore sulla stessa riga; poi le coppie per ruolo. Rosso = esce passando da A a B, verde = entra.
-let pairA = null, pairB = null;
+let pairA = null, pairB = null, pairAll = false;   // pairAll: anche gli slot uguali nelle due colonne
 const SLOTS = [["titolare", "Quintetto"], ["sesto uomo", "Sesto uomo"], ["panchina", "Panchina"], ["coach", "Coach"]];
 function drawPair() {
   const O = (D.alternative?.opzioni || []).filter(o => o.rosa && o.rosa.length), box = document.getElementById("pair-b");
@@ -3000,7 +2998,7 @@ function drawPair() {
     const what = st === "out" ? "esce" : st === "in" ? "entra" : st === "mv" ? `in ${side === "a" ? "B" : "A"}: ${slotName(o.slot)}` : "";
     return `<div class="pc2 ${st}"${what ? ` title="${esc(what)}"` : ""}><span class="r">${ROLE[g.ruolo] || esc(g.ruolo)}</span><span class="n"><b>${esc(surname(g.nome))}</b><small>${esc(g.squadra)} · ${cr(g.crediti)} cr${st === "mv" ? ` · ${esc(what)}` : ""}</small></span><span class="v">${num(g.punti)}</span>${st === "out" || st === "in" ? `<span class="sr">, ${what}</span>` : ""}</div>`;
   };
-  let k = 0;
+  let k = 0, same = 0;
   const groups = SLOTS.map(([sl, lab]) => {
     const a = srt(A.rosa.filter(g => g.slot === sl)), b = srt(B.rosa.filter(g => g.slot === sl));
     if (!a.length && !b.length) return "";
@@ -3009,12 +3007,13 @@ function drawPair() {
     ra.forEach(x => { let j = rb.findIndex(y => y.ruolo === x.ruolo); if (j < 0 && rb.length) j = 0; pairs.push([x, j >= 0 ? rb.splice(j, 1)[0] : null]); });
     rb.forEach(y => pairs.push([null, y]));
     pairs.sort((p, q) => (RO[(p[0] || p[1]).ruolo] ?? 4) - (RO[(q[0] || q[1]).ruolo] ?? 4));
-    const rows = pairs.map(([x, y]) => {
+    const eq = ([x, y]) => x && y && x.nome === y.nome, nd = pairs.filter(p => !eq(p)).length; same += pairs.length - nd;
+    const rows = pairs.filter(p => pairAll || !eq(p)).map(([x, y]) => {
       const diff = x && y && x.nome !== y.nome;
       const dp = diff ? y.punti - x.punti : 0, dc = diff ? y.crediti - x.crediti : 0;
       return `<div class="pair-row" style="--k:${k++}">${cell(x, nB, "a")}${cell(y, nA, "b")}${diff ? `<div class="pair-d"><span class="${dp > 0.05 ? "up" : dp < -0.05 ? "down" : ""}">${sign(dp)} pt</span><span>${dc ? sign(dc, dc % 1 ? 1 : 0) : "0"} cr</span></div>` : ""}</div>`;
     }).join("");
-    return `<div class="pair-g"><div class="pair-gh"><span>${lab}</span><span class="num">${num(sum(a, "punti"))} · ${num(sum(b, "punti"))} pt</span></div>${rows}</div>`;
+    return `<div class="pair-g"><div class="pair-gh"><span>${lab}${nd ? "" : " · uguale"}</span><span class="num">${num(sum(a, "punti"))} · ${num(sum(b, "punti"))} pt</span></div>${rows}</div>`;
   }).join("");
   const dP = B.punti - A.punti, cA = sum(A.rosa, "crediti"), cB = sum(B.rosa, "crediti"), dC = cB - cA;
   const cls = v => v > 0.05 ? "up" : v < -0.05 ? "down" : "";
@@ -3026,7 +3025,8 @@ function drawPair() {
       ${A.prezzi != null && B.prezzi != null ? tr("Crediti attesi", cnt("pca", sign(A.prezzi, 2)), cnt("pcb", sign(B.prezzi, 2)), cnt("pcd", sign(B.prezzi - A.prezzi, 2)), cls(B.prezzi - A.prezzi)) : ""}
       ${tr("Cambi", A.fuori.length, B.fuori.length, B.fuori.length - A.fuori.length ? sign(B.fuori.length - A.fuori.length, 0) : "0", "")}</tbody></table>
     <div class="pair-cols" aria-hidden="true"><span>A · ${esc(A.nome)}</span><span>B · ${esc(B.nome)}</span></div>
-    <div class="pair-list">${groups}</div>`;
+    <div class="pair-list">${groups}</div>
+    ${same ? `<button type="button" class="more-btn" data-pairall aria-expanded="${pairAll}">${pairAll ? "Solo le differenze" : `Mostra anche gli uguali (${same})`}</button>` : ""}`;
   tickNums(box);
 }
 document.getElementById("v-alt").addEventListener("change", e => {
@@ -3037,6 +3037,7 @@ document.getElementById("v-alt").addEventListener("change", e => {
   drawPair();
 });
 document.getElementById("v-alt").addEventListener("click", e => {
+  if (e.target.closest("[data-pairall]")) { pairAll = !pairAll; drawPair(); buzz(6); document.querySelector("#pair-b [data-pairall]")?.focus({preventScroll: true}); return; }
   if (!e.target.closest("#psw")) return;
   [pairA, pairB] = [pairB, pairA]; drawPair();
 });
@@ -3099,6 +3100,8 @@ const mktRedraw = () => {
   if (k) document.querySelector(`#v-occ .mkt-seg [data-occ="${k}"]`)?.focus({preventScroll: true});
 };
 const mktSkeleton = () => `<div class="card mkt-sk" aria-busy="true" aria-label="Calcolo il mercato"><div class="sk" style="--h:22px;width:45%"></div>${Array.from({length: 7}, () => `<div class="sk-row"><span class="sk" style="--h:34px"></span><span class="sk" style="--h:34px"></span><span class="sk" style="--h:34px"></span></div>`).join("")}</div>`;
+// sul telefono i nomi lunghi con l'iniziale (S. Gilgeous-Alexander), così ogni riga è alta uguale; da computer per intero
+const mkName = n => n.length > 15 && n.includes(" ") ? `<span class="mk-w">${esc(n)}</span><span class="mk-n">${esc(n[0] + ". " + n.slice(n.indexOf(" ") + 1))}</span>` : esc(n);
 function drawMkt(anim) {
   const mine = new Set(D.rosa || []), box = document.getElementById("mkt-res");
   if (!box) return;
@@ -3116,11 +3119,11 @@ function drawMkt(anim) {
   const rows = shown.map(({c, v}, k) => {
     const pr = v.p != null && c.ruolo !== "HC" ? v.p : null;
     const si = cmpOn ? cmpSel.indexOf(c.id) : -1;
-    return `<tr data-mid="${c.id}" style="--k:${k}"${si >= 0 ? ' class="sel"' : ""}><td><div class="mn">${favBtn(c.nome)}<span><button type="button" class="mn-o" aria-label="${esc(c.nome)}, ${esc(c.squadra)}, ${cr(c.crediti)} crediti, ${num(v.punti)} punti attesi. ${cmpOn ? "Scegli per il confronto" : "Apri la scheda"}"${cmpOn ? ` aria-pressed="${si >= 0}"` : ""}><b>${esc(c.nome)}</b></button>${si >= 0 ? `<span class="ab${si ? " b" : ""}">${si ? "B" : "A"}</span>` : ""}${mine.has(c.nome) ? ' <span class="pill mine-tag">in rosa</span>' : ""}<br><small class="muted">${esc(c.squadra)} · ${ROLE_LONG[c.ruolo] || c.ruolo}</small></span></div></td>
-    <td>${cr(c.crediti)}</td><td class="flashable"><b data-cnt="m${c.id}">${num(v.punti)}</b>${v.adj ? " ✎" : ""}</td><td>${num(ptcr({c, v}), 2)}${bar(ptcr({c, v}) / top * 100)}</td><td class="${v.plus_cr > 0.05 ? "up" : v.plus_cr < -0.05 ? "down" : ""}">${v.plus_cr != null ? sign(v.plus_cr, 2) : "–"}</td><td>${pr != null ? presIc(pr) + Math.round(pr * 100) + "%" + bar(pr * 100, presCls(pr)) : "–"}</td></tr>`;
+    return `<tr data-mid="${c.id}" style="--k:${k}"${si >= 0 ? ' class="sel"' : ""}><td><div class="mn">${favBtn(c.nome)}<span><button type="button" class="mn-o" aria-label="${esc(c.nome)}, ${esc(c.squadra)}, ${cr(c.crediti)} crediti, ${num(v.punti)} punti attesi. ${cmpOn ? "Scegli per il confronto" : "Apri la scheda"}"${cmpOn ? ` aria-pressed="${si >= 0}"` : ""}><b>${mkName(c.nome)}</b></button>${si >= 0 ? `<span class="ab${si ? " b" : ""}">${si ? "B" : "A"}</span>` : ""}${mine.has(c.nome) ? ' <span class="pill mine-tag mk-w">in rosa</span>' : ""}<small class="mk-s">${esc(c.squadra)} · ${ROLE[c.ruolo] || c.ruolo}${pr != null ? ` · ${presIc(pr)}${Math.round(pr * 100)}%` : ""}${mine.has(c.nome) ? ' · <b>in rosa</b>' : ""}</small></span></div></td>
+    <td class="mk-w">${esc(c.squadra)}</td><td class="mk-w">${ROLE_LONG[c.ruolo] || c.ruolo}</td><td>${cr(c.crediti)}</td><td class="flashable"><b data-cnt="m${c.id}">${num(v.punti)}</b>${v.adj ? " ✎" : ""}</td><td>${num(ptcr({c, v}), 2)}${bar(ptcr({c, v}) / top * 100)}</td><td class="${v.plus_cr > 0.05 ? "up" : v.plus_cr < -0.05 ? "down" : ""}">${v.plus_cr != null ? sign(v.plus_cr, 2) : "–"}</td><td class="mk-w">${pr != null ? presIc(pr) + Math.round(pr * 100) + "%" + bar(pr * 100, presCls(pr)) : "–"}</td></tr>`;
   }).join("");
   const n = document.getElementById("mkt-n"); if (n) n.textContent = `${L.length} giocatori · ${curG().label}`;
-  box.innerHTML = `<div class="card">${L.length ? `<div class="scroll mkt-sc"><table class="lastday mkt-t${anim && !calm ? " cascade" : ""}"><thead><tr><th>Giocatore</th><th>Cr</th><th>Pt</th><th>Pt/cr</th><th>Plus</th><th>Pres.</th></tr></thead><tbody>${rows}</tbody></table></div>
+  box.innerHTML = `<div class="card">${L.length ? `<div class="scroll mkt-sc"><table class="lastday mkt-t${anim && !calm ? " cascade" : ""}"><thead><tr><th>Giocatore</th><th class="mk-w">Squadra</th><th class="mk-w">Ruolo</th><th>Cr</th><th>Pt</th><th>Pt/cr</th><th>Plus</th><th class="mk-w">Pres.</th></tr></thead><tbody>${rows}</tbody></table></div>
       ${L.length > shown.length ? `<button type="button" class="mkt-more" id="mkt-more">Mostra altri ${Math.min(25, L.length - shown.length)}</button>` : ""}
       <p class="note">Punti attesi (Pt) nella giornata scelta in alto, già ridotti dalla probabilità di giocare (Pres.). Le barre sono in scala: Pt/cr rispetto al migliore della lista, Pres. su 100%. Plus = crediti attesi. ✎ = con la tua stima di presenza. ★ o scorri di lato il nome: preferito (solo su questo telefono).</p>` : mkt.fav ? `<div class="empty"><b>${FAV.size ? "Nessun preferito con questi filtri" : "Nessun preferito"}</b>Tocca la stella accanto a un nome, o scorri il nome di lato, per tenerlo qui.</div>` : `<div class="empty"><b>Nessun giocatore con questi filtri</b>Allarga il prezzo o la squadra.</div>`}</div>`;
   tickNums(box);
@@ -3204,7 +3207,16 @@ document.getElementById("v-occ").addEventListener("change", e => {
   mkt.n = 25; drawMkt(true);
 });
 
+// Il motivo in una riga: minuti in più (o resa) e chi manca, solo cognomi, al massimo due; per intero quando si apre
+function occShort(t) {
+  const L = "([A-ZÀ-Þ][^,]*(?:, [A-ZÀ-Þ][^,]*)*)";
+  const a = new RegExp("\\+(\\d+) min per l'assenza di " + L).exec(t || ""), b = a ? null : new RegExp("([+-]\\d+)% punti al minuto (senza|con) " + L).exec(t || "");
+  if (!a && !b) return plainNote(t || "");
+  const n = (a ? a[2] : b[3]).split(", ").map(surname);
+  return `${a ? `+${a[1]} min senza` : `${b[1].replace("-", "−")}% ${b[2]}`} ${n.slice(0, 2).join(", ")}${n.length > 2 ? ` +${n.length - 2}` : ""}`;
+}
 function renderOcc() {
+  document.getElementById("v-occ").classList.toggle("wide", occMode === "mkt");
   if (occMode === "mkt") return renderMkt();
   const occ = D.occasioni || [];
   const mine = new Set((D.rosa || []).map(n => n));
@@ -3212,21 +3224,20 @@ function renderOcc() {
   const cards = occ.map((o, k) => {
     const same = myRole(o.ruolo).filter(p => p.crediti <= o.crediti + 1.5).sort((a, b) => a.crediti - b.crediti)
       .map(p => surname(p.nome));
-    return `<article class="occ" style="--k:${k}">
-      <div class="occ-j">${jersey(o.squadra, o.maglia, false)}</div>
-      <div class="occ-b">
-        <div class="occ-h"><b>${esc(o.nome)}</b>${mine.has(o.nome) ? '<span class="pill q">già in rosa</span>' : ""}</div>
-        <div class="occ-m">${ic("r-" + (ROLE_LONG[o.ruolo] ? o.ruolo : "C"), "ic-s")} ${ROLE_LONG[o.ruolo] || "Centro"} · ${esc(o.squadra)} · ${cr(o.crediti)} crediti</div>
-        <div class="occ-k"><span><b>${num(o.punti_per_giornata)}</b><small>pt/giornata</small></span><span class="${o.plus_cr > 0 ? "up" : "down"}"><b>${sign(o.plus_cr, 2)}</b><small>cr attesi</small></span>
-          <span class="gd" aria-label="Giornate">${(o.giornate || []).map(x => `<span>${esc(x)}</span>`).join("")}</span></div>
-        <div class="occ-r">${esc(plainNote(o.motivo || ""))}</div>
-        ${same.length && !mine.has(o.nome) ? `<div class="occ-s">Nella tua rosa, stesso ruolo e prezzo simile: <b style="color:var(--fg)">${esc(same.join(", "))}</b></div>` : ""}
-      </div></article>`;
+    const G = o.giornate || [], gg = G.length > 1 ? `${G[0]}–${G.at(-1)}` : G[0] || "", simili = same.length && !mine.has(o.nome) ? same.join(", ") : "";
+    return `<details class="occ" style="--k:${k}"><summary>
+      <span class="occ-j">${jersey(o.squadra, o.maglia, false)}</span>
+      <span class="occ-b"><span class="occ-h"><b>${esc(o.nome)}</b>${mine.has(o.nome) ? '<span class="pill q">già in rosa</span>' : ""}</span>
+        <span class="occ-m">${ROLE_LONG[o.ruolo] || "Centro"} · ${esc(o.squadra)} · ${cr(o.crediti)} cr · ${esc(gg)}</span>
+        <span class="occ-r">${esc(occShort(o.motivo))}</span>
+        ${simili ? `<span class="occ-s">Simile in rosa: <b>${esc(simili)}</b></span>` : ""}</span>
+      <span class="occ-k"><b>${num(o.punti_per_giornata)}</b><small>pt</small><b class="${o.plus_cr > 0 ? "up" : "down"}">${sign(o.plus_cr, 2)}</b><small>cr attesi</small></span></summary>
+      <div class="occ-d"><p>${esc(plainNote(o.motivo || ""))}</p>${simili ? `<p class="muted">Nella tua rosa, stesso ruolo e prezzo simile: <b>${esc(simili)}</b></p>` : ""}
+        <span class="gd" aria-label="Giornate">${G.map(x => `<span>${esc(x)}</span>`).join("")}</span></div></details>`;
   }).join("");
   document.getElementById("v-occ").innerHTML = `${occSeg()}
-    <div class="card">${head("Occasioni da pochi crediti", `${occ.length} giocatori`)}
-      <p class="note">Giocatori fino a 6 crediti che avranno più minuti, o il posto da titolare, per l'assenza di un compagno (infortuni da app Dunkest e basketballmonster). Ordinati per punti attesi a giornata.</p></div>
-    ${occ.length ? `<div class="occ-list chain">${cards}</div>` : `<div class="empty">${ICON.star}<b>Nessuna occasione al momento</b>Compaiono quando un titolare si ferma e un giocatore economico eredita i suoi minuti.<button type="button" class="btn-o" data-occ="mkt">Cerca nel Mercato</button></div>`}`;
+    ${occ.length ? `<div class="occ-list chain">${cards}</div>` : `<div class="empty">${ICON.star}<b>Nessuna occasione al momento</b>Compaiono quando un titolare si ferma e un giocatore economico eredita i suoi minuti.<button type="button" class="btn-o" data-occ="mkt">Cerca nel Mercato</button></div>`}
+    <p class="note occ-n">${occ.length ? `${occ.length} giocatori` : "Giocatori"} fino a 6 crediti che avranno più minuti, o il posto da titolare, per l'assenza di un compagno (infortuni da app Dunkest e basketballmonster). Ordinati per punti attesi a giornata; tocca un giocatore per il motivo completo.</p>`;
 }
 
 // Infortuni dall'app Dunkest (in inglese): parte del corpo e stato in italiano, solo per la lettura
@@ -3234,7 +3245,9 @@ const INJ_IT = {Knee: "Ginocchio", Ankle: "Caviglia", Hamstring: "Bicipite femor
   Back: "Schiena", Groin: "Inguine", Achilles: "Tendine d'Achille", Toe: "Dito del piede", Illness: "Malattia", Thumb: "Pollice", Hand: "Mano",
   Heel: "Tallone", Neck: "Collo", Quadriceps: "Quadricipite", Quad: "Quadricipite", Leg: "Gamba", Personal: "Motivi personali", Hip: "Anca",
   Wrist: "Polso", Elbow: "Gomito", Finger: "Dito", Concussion: "Commozione cerebrale", Abdomen: "Addome", Oblique: "Obliquo", Rest: "Riposo",
-  Chest: "Petto", Face: "Viso", Eye: "Occhio", Shin: "Tibia", Hamstrings: "Bicipite femorale", Suspension: "Squalifica", Fibula: "Perone", Pelvis: "Bacino"};
+  Chest: "Petto", Face: "Viso", Eye: "Occhio", Shin: "Tibia", Hamstrings: "Bicipite femorale", Suspension: "Squalifica", Fibula: "Perone", Pelvis: "Bacino", Pectoral: "Pettorale", Ribs: "Costole", Rib: "Costola", Adductor: "Adduttore",
+  Arm: "Braccio", Forearm: "Avambraccio", Biceps: "Bicipite", Triceps: "Tricipite", Head: "Testa", Nose: "Naso", Jaw: "Mascella", Thigh: "Coscia", Glute: "Gluteo",
+  Undisclosed: "Non comunicato", "Not injury related": "Motivo non medico"};
 const MESI_EN = {Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12};
 const injPart = m => INJ_IT[String(m || "").trim()] || m;
 const injState = s => String(s || "")
@@ -4243,7 +4256,11 @@ function pickTab(k, focus) {
 document.addEventListener("click", e => {
   const vz = e.target.closest("[data-vz]"); if (vz) { setViz(vz); return; }
   const dfs = e.target.closest("[data-dfs]"); if (dfs) { dvpSort(dfs); return; }
-  const dfo = e.target.closest("[data-dfopp]"); if (dfo) { dvp.opp = !dvp.opp; dvpRedraw("[data-dfopp]"); return; }
+  const dfo = e.target.closest("[data-dfopp]"); if (dfo) { dvp.opp = dfo.dataset.dfopp === "1"; dvpRedraw(`[data-dfopp="${dfo.dataset.dfopp}"]`); buzz(6); say(dvp.opp ? "Solo le avversarie della tua rosa" : "Tutte le squadre"); return; }
+  const pz = e.target.closest("[data-pzall]"); if (pz) {
+    pzAll = !pzAll; pz.setAttribute("aria-expanded", pzAll); pz.textContent = pzTxt(D.fotografie.length); buzz(6);
+    const t = document.getElementById("pz-t"); t.classList.toggle("all", pzAll); t.parentElement.scrollLeft = 0; return;
+  }
   const gv = e.target.closest("[data-goview]"); if (gv) { switchView(gv.dataset.goview); return; }
   const rm = e.target.closest("[data-rrmore]"); if (rm) {
     rrMore = rm.getAttribute("aria-expanded") !== "true"; const box = document.getElementById("rr-more"); if (box) box.hidden = !rrMore;
@@ -4258,18 +4275,16 @@ document.addEventListener("click", e => {
     return;
   }
   const al = e.target.closest("[data-alt]"); if (al) {
-    const t = document.getElementById("alt-" + al.dataset.alt); if (!t) return;
-    // il riquadro si accende (400 ms) quando lo scorrimento si ferma (scrollend; dove manca, dopo 450 ms); subito se è già lì
-    const far = Math.abs(t.getBoundingClientRect().top - (parseFloat(getComputedStyle(t).scrollMarginTop) || 0)) > 2;
-    t.scrollIntoView({behavior: calm ? "auto" : "smooth", block: "start"});
-    let lit = false; const flash = () => { if (lit) return; lit = true; removeEventListener("scrollend", flash); t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); };
-    if (calm || !far) flash(); else { addEventListener("scrollend", flash, {once: true}); setTimeout(flash, "onscrollend" in window ? 900 : 450); }
+    const t = document.getElementById("alt-" + al.dataset.alt), open = al.getAttribute("aria-expanded") !== "true"; if (!t) return;
+    altOpen[al.dataset.alt] = open; al.setAttribute("aria-expanded", open); t.hidden = !open; buzz(6);
     return;
   }
   const ms = e.target.closest("[data-msec]"); if (ms) { e.preventDefault(); showModSec(ms.dataset.msec); return; }
   const jp = e.target.closest("[data-jump]"); if (jp) {
     e.preventDefault();
-    document.getElementById(jp.dataset.jump)?.scrollIntoView({behavior: calm ? "auto" : "smooth", block: "start"});
+    const to = document.getElementById(jp.dataset.jump), fb = to && to.querySelector(":scope > .card-h [data-fold][aria-expanded=false]");
+    if (fb) setFold(fb, false);   // dall'indice una scheda chiusa si apre (solo per ora: la scelta salvata non cambia)
+    to?.scrollIntoView({behavior: calm ? "auto" : "smooth", block: "start"});
     return;
   }
   const v = e.target.closest(".seg button"); if (v) { if (v.dataset.view === view) { scrollTo({top: 0, behavior: calm ? "auto" : "smooth"}); return; } switchView(v.dataset.view); return; }
@@ -4875,7 +4890,7 @@ addEventListener("touchstart", () => { pendY = null; }, {passive: true});
 const FRESH_OK = 12, FRESH_MID = 36;
 let lastFail = null;
 const dataAge = () => { const [dd, tt] = D.aggiornato.split(" "); return (Date.now() - new Date(dd + "T" + tt + ":00")) / 36e5; };
-const ageTxt = h => h < 1 ? "meno di un'ora fa" : h < 48 ? `${Math.round(h)} ${Math.round(h) === 1 ? "ora" : "ore"} fa` : `${Math.round(h / 24)} giorni fa`;
+const ageTxt = h => h < 1 ? "meno di 1 h fa" : h < 48 ? `${Math.round(h)} ${Math.round(h) === 1 ? "ora" : "ore"} fa` : `${Math.round(h / 24)} giorni fa`;
 function freshness() {
   const b = document.getElementById("fresh"); if (!b || !D) return;
   const h = dataAge(), off = offline || navigator.onLine === false;
@@ -4922,7 +4937,7 @@ function freshPanel() {
 // Dopo la schermata di avvio (mai sopra di lei); riapribile da Modello › Guida. Con "riduci movimento" nessuna animazione.
 const TOUR = [
   ["form", "Squadra", "Il campo della giornata con la formazione del piano. In cima <b>Da fare ora</b>: cambi, capitano e avvisi prima della chiusura. Scorri di lato per cambiare giornata, tocca un giocatore per la sua scheda."],
-  ["alt", "Opzioni", "Formazioni alternative messe a confronto con la <b>consigliata</b>. Una differenza entro ±1,5 punti è rumore: scegli quella che ti convince."],
+  ["alt", "Opzioni", "Formazioni alternative messe a confronto con la <b>consigliata</b>. Una differenza entro ±1,5 punti è rumore: tocca una riga per vederne cambi, pro e contro."],
   ["occ", "Occasioni e Mercato", "In <b>Occasioni</b>, seconda scheda <b>Mercato</b>, tutti i giocatori della lega: filtri per ruolo, squadra e prezzo, ★ per i preferiti e <b>Confronta</b> per metterne due a fianco."]];
 let tourK = 0, tourBack = null;
 // Una volta sola: segnata appena si apre (anche se chiudi la pagina a metà non torna). Se c'è "Da fare ora" non si apre
